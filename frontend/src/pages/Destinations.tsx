@@ -6,6 +6,9 @@ import dubaiImg from "@/assets/dubai.jpg";
 import parisImg from "@/assets/paris.jpg";
 import romeImg from "@/assets/rome.jpg";
 import londonImg from "@/assets/london.jpg";
+import newyorkImg from "@/assets/newyork.jpg";
+import torontoImg from "@/assets/toronto.jpg";
+import heroBgImg from "@/assets/hero-bg.jpg";
 
 const destinations = [
   {
@@ -39,16 +42,19 @@ const tips = [
     title: "Best Time to Visit Europe",
     excerpt:
       "Spring and early fall offer the best weather and fewer crowds for European travel. During these seasons, you can enjoy mild temperatures perfect for sightseeing and outdoor activities. Avoid the peak summer months when prices are higher and tourist spots are overcrowded. Plan your trip accordingly to make the most of your European adventure.",
+    img: heroBgImg,
   },
   {
     title: "Budget Travel Tips",
     excerpt:
       "How to explore the world without breaking the bank — booking hacks included. Start by using travel comparison sites to find the best deals on flights and accommodations. Consider off-peak travel to save on costs and enjoy a more relaxed experience. Look for free attractions and local markets to immerse yourself in the culture affordably. With smart planning, you can travel extensively on a budget.",
+    img: torontoImg,
   },
   {
     title: "Top Beach Destinations 2026",
     excerpt:
       "From Maldives to Bali, discover the world's most stunning beach getaways. These destinations offer pristine white sands, crystal-clear waters, and luxurious resorts. Whether you're seeking adventure or relaxation, these spots provide unforgettable experiences. Explore coral reefs, indulge in water sports, or simply unwind under the sun. Plan your beach vacation for an ultimate escape.",
+    img: newyorkImg,
   },
 ];
 
@@ -124,20 +130,32 @@ const Destinations = () => (
           {tips.map((t) => (
             <div
               key={t.title}
-              className="bg-card rounded-xl p-6 card-shadow hover:card-hover-shadow transition-shadow"
+              className="bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group"
             >
-              <h3 className="font-display font-semibold text-lg text-foreground mb-3 hover:underline">
-                {t.title}
-              </h3>
-              <p className="text-base text-muted-foreground mb-4">
-                {t.excerpt}
-              </p>
-              <Button
-                variant="link"
-                className="p-0 h-auto text-primary hover:text-primary/80 hover:underline"
-              >
-                Read More <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
+              <div className="aspect-[16/9] overflow-hidden">
+                <img
+                  src={t.img}
+                  alt={t.title}
+                  loading="lazy"
+                  width={640}
+                  height={360}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-display font-semibold text-lg text-foreground mb-3 hover:underline">
+                  {t.title}
+                </h3>
+                <p className="text-base text-muted-foreground mb-4">
+                  {t.excerpt}
+                </p>
+                <Button
+                  variant="link"
+                  className="p-0 h-auto text-primary hover:text-primary/80 hover:underline"
+                >
+                  Read More <ArrowRight className="w-4 h-4 ml-1" />
+                </Button>
+              </div>
             </div>
           ))}
         </div>
