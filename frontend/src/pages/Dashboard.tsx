@@ -62,9 +62,15 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const currentUser = getCurrentUser();
 
-  const handleLogout = () => {
-    clearCurrentUser();
-    navigate("/auth");
+  const handleSectionChange = (sectionId: string) => {
+    setActiveSection(sectionId);
+    setSidebarOpen(false);
+    // Scroll to top smoothly when section changes
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -103,10 +109,7 @@ const Dashboard = () => {
             {sidebarItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => {
-                  setActiveSection(item.id);
-                  setSidebarOpen(false);
-                }}
+                onClick={() => handleSectionChange(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${activeSection === item.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"}`}
               >
                 <item.icon className="w-4 h-4" />
