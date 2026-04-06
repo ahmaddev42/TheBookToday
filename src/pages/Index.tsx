@@ -4,7 +4,6 @@ import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plane, Hotel, Car, ArrowRight, MapPin, Star, Tag } from "lucide-react";
-import { FaPlane, FaHotel, FaCar, FaArrowRight } from "react-icons/fa";
 import heroBg from "@/assets/hero-bg.jpg";
 import dubaiImg from "@/assets/dubai.jpg";
 import parisImg from "@/assets/paris.jpg";
@@ -27,27 +26,27 @@ const destinations = [
 
 const services = [
   {
-    icon: FaPlane,
+    icon: Plane,
     title: "Flights",
-    desc: "Find the best flight deals worldwide with our comprehensive booking platform. We offer competitive prices and a wide selection of airlines to suit every budget. Book your flights with ease and enjoy seamless travel experiences. Our 24/7 customer support is always ready to assist with any booking needs.",
+    desc: "Find the best flight deals worldwide with competitive prices and a wide selection of airlines. Book your flights with ease and enjoy seamless travel experiences with 24/7 customer support.",
     link: "/flights",
   },
   {
-    icon: FaHotel,
+    icon: Hotel,
     title: "Hotels",
-    desc: "Book stays from luxury resorts to budget-friendly accommodations with our extensive hotel network. We partner with top-rated hotels worldwide to provide you with the best options. Enjoy exclusive deals and member discounts on your hotel bookings. Our platform offers detailed reviews and photos to help you choose the perfect stay.",
+    desc: "Book stays from luxury resorts to budget-friendly accommodations with top-rated hotels. Enjoy exclusive deals, member discounts, and detailed reviews for the perfect stay.",
     link: "/hotels",
   },
   {
-    icon: FaCar,
+    icon: Car,
     title: "Car Rentals",
-    desc: "Rent cars at the best prices from leading rental companies around the globe. Choose from a variety of vehicles including economy, luxury, and SUVs for your travel needs. Our platform ensures transparent pricing with no hidden fees. Enjoy flexible pickup and drop-off locations at airports and city centers.",
+    desc: "Rent cars at the best prices from leading companies with transparent pricing and no hidden fees. Choose from economy to luxury vehicles with flexible pickup options.",
     link: "/car-rentals",
   },
   {
-    icon: FaArrowRight,
+    icon: ArrowRight,
     title: "Transfers",
-    desc: "Seamless airport and city transfers to make your journey stress-free from start to finish. Our professional drivers ensure punctual and safe transportation services. Book private transfers, shared shuttles, or luxury vehicles as per your preference. We offer 24/7 availability for all your transfer needs worldwide.",
+    desc: "Seamless airport and city transfers with professional drivers and 24/7 availability. Book private transfers, shared shuttles, or luxury vehicles for stress-free journeys.",
     link: "/transfers",
   },
 ];
@@ -189,7 +188,9 @@ const Index = () => {
                 <h3 className="font-display font-semibold text-lg text-foreground mb-3">
                   {s.title}
                 </h3>
-                <p className="text-base text-muted-foreground">{s.desc}</p>
+                <p className="text-base text-muted-foreground text-center">
+                  {s.desc}
+                </p>
               </Link>
             ))}
           </div>

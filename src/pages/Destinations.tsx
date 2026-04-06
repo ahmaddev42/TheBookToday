@@ -94,14 +94,18 @@ const Destinations = () => (
               />
             </div>
             <div className="p-4">
-              <h3 className="font-display font-semibold text-foreground flex items-center gap-1">
+              <h3 className="font-display font-semibold text-foreground flex items-center gap-1 group-hover:underline">
                 <MapPin className="w-4 h-4 text-accent" />
                 {d.name}, {d.country}
               </h3>
               <p className="text-sm text-muted-foreground mt-1 mb-3">
                 {d.desc}
               </p>
-              <Button size="sm" variant="outline" className="w-full">
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-full group-hover:underline"
+              >
                 Explore <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </div>
@@ -122,7 +126,7 @@ const Destinations = () => (
               key={t.title}
               className="bg-card rounded-xl p-6 card-shadow hover:card-hover-shadow transition-shadow"
             >
-              <h3 className="font-display font-semibold text-lg text-foreground mb-3">
+              <h3 className="font-display font-semibold text-lg text-foreground mb-3 hover:underline">
                 {t.title}
               </h3>
               <p className="text-base text-muted-foreground mb-4">
@@ -130,7 +134,7 @@ const Destinations = () => (
               </p>
               <Button
                 variant="link"
-                className="p-0 h-auto text-primary hover:text-primary/80"
+                className="p-0 h-auto text-primary hover:text-primary/80 hover:underline"
               >
                 Read More <ArrowRight className="w-4 h-4 ml-1" />
               </Button>

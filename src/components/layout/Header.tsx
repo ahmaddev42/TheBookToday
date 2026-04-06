@@ -50,15 +50,15 @@ const Header = () => {
         </div>
 
         {/* Nav Row */}
-        <nav className="hidden md:flex items-center gap-1 pb-2 -mt-1 overflow-x-auto">
+        <nav className="hidden md:flex items-center justify-center gap-1 pb-2 -mt-1 overflow-x-auto">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap
+              className={`px-3 py-1.5 text-base font-medium rounded-md transition-colors whitespace-nowrap
                 ${location.pathname === item.path
                   ? "text-primary bg-primary/5"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary hover:underline"
                 }`}
             >
               {item.label}
@@ -76,17 +76,17 @@ const Header = () => {
                 key={item.path}
                 to={item.path}
                 onClick={() => setMobileOpen(false)}
-                className={`px-3 py-2.5 text-sm font-medium rounded-lg transition-colors
+                className={`px-3 py-2.5 text-base font-medium rounded-lg transition-colors
                   ${location.pathname === item.path
                     ? "text-primary bg-primary/5"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary hover:underline"
                   }`}
               >
                 {item.label}
               </Link>
             ))}
             <hr className="my-2 border-border" />
-            <Link to="/become-host" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground">
+            <Link to="/become-host" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 text-base font-medium text-muted-foreground hover:text-foreground hover:underline">
               Become a Host
             </Link>
             <div className="flex gap-2 mt-2">

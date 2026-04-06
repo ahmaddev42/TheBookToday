@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CheckCircle2, BookOpen, Settings, CreditCard, Headphones, ArrowRight } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
 import { useToast } from "@/hooks/use-toast";
 
 const benefits = [
@@ -33,10 +34,17 @@ const BecomeHost = () => {
   return (
     <PageLayout>
       {/* Hero */}
-      <section className="bg-primary py-16 text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="font-display font-extrabold text-3xl md:text-4xl text-primary-foreground mb-3">List Your Property & Start Earning Today</h1>
-          <p className="text-primary-foreground/70 max-w-lg mx-auto mb-6">Reach thousands of travelers worldwide and grow your business</p>
+      <section className="relative min-h-[520px] flex items-center overflow-hidden">
+        <img src={heroBg} alt="Become a host banner" className="absolute inset-0 w-full h-full object-cover" width={1920} height={800} />
+        <div className="absolute inset-0 bg-primary/80" />
+        <div className="relative z-10 container mx-auto px-4 py-24 text-center">
+          <h1 className="font-display font-extrabold text-3xl md:text-5xl lg:text-6xl text-primary-foreground mb-4">
+            List Your Property &<br />
+            Start Earning Today
+          </h1>
+          <p className="text-primary-foreground/80 text-lg md:text-xl max-w-2xl mx-auto mb-8">
+            Reach thousands of travelers worldwide and grow your business.
+          </p>
           <Button variant="hero" size="lg" onClick={() => document.getElementById("host-form")?.scrollIntoView({ behavior: "smooth" })}>
             Become a Host Now <ArrowRight className="w-5 h-5 ml-1" />
           </Button>

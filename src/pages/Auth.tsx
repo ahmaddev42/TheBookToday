@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,17 +8,20 @@ import { useToast } from "@/hooks/use-toast";
 
 const Auth = () => {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const defaultTab = searchParams.get("tab") === "register" ? "register" : "signin";
   const { toast } = useToast();
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
     toast({ title: "Signed in successfully!", description: "Redirecting to dashboard..." });
+    navigate("/dashboard");
   };
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
     toast({ title: "Account created!", description: "Welcome to The Book Today." });
+    navigate("/auth");
   };
 
   return (
