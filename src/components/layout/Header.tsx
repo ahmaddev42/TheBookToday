@@ -26,7 +26,9 @@ const Header = () => {
             <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
               <Plane className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-display font-bold text-xl text-foreground">The Book Today</span>
+            <span className="font-display font-bold text-xl text-foreground">
+              The Book Today
+            </span>
           </Link>
 
           <div className="hidden md:flex items-center gap-3">
@@ -45,7 +47,11 @@ const Header = () => {
             className="md:hidden p-2 rounded-lg hover:bg-secondary"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
 
@@ -56,9 +62,10 @@ const Header = () => {
               key={item.path}
               to={item.path}
               className={`px-3 py-1.5 text-base font-medium rounded-md transition-colors whitespace-nowrap
-                ${location.pathname === item.path
-                  ? "text-primary bg-primary/5"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary hover:underline"
+                ${
+                  location.pathname === item.path
+                    ? "text-primary bg-primary/5"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary hover:underline"
                 }`}
             >
               {item.label}
@@ -77,24 +84,36 @@ const Header = () => {
                 to={item.path}
                 onClick={() => setMobileOpen(false)}
                 className={`px-3 py-2.5 text-base font-medium rounded-lg transition-colors
-                  ${location.pathname === item.path
-                    ? "text-primary bg-primary/5"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary hover:underline"
+                  ${
+                    location.pathname === item.path
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary hover:underline"
                   }`}
               >
                 {item.label}
               </Link>
             ))}
             <hr className="my-2 border-border" />
-            <Link to="/become-host" onClick={() => setMobileOpen(false)} className="px-3 py-2.5 text-base font-medium text-muted-foreground hover:text-foreground hover:underline">
+            <Link
+              to="/become-host"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-base font-medium text-muted-foreground hover:text-foreground hover:underline"
+            >
               Become a Host
             </Link>
             <div className="flex gap-2 mt-2">
               <Button variant="outline" className="flex-1" asChild>
-                <Link to="/auth" onClick={() => setMobileOpen(false)}>Sign In</Link>
+                <Link to="/auth" onClick={() => setMobileOpen(false)}>
+                  Sign In
+                </Link>
               </Button>
               <Button className="flex-1" asChild>
-                <Link to="/auth?tab=register" onClick={() => setMobileOpen(false)}>Register</Link>
+                <Link
+                  to="/auth?tab=register"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Register
+                </Link>
               </Button>
             </div>
           </nav>
