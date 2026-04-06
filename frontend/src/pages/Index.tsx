@@ -80,7 +80,7 @@ const Index = () => {
 
           {/* Search Card */}
           <div
-            className="max-w-3xl mx-auto bg-card rounded-2xl p-4 search-shadow animate-fade-in"
+            className="max-w-5xl mx-auto bg-card rounded-2xl p-4 lg:p-6 search-shadow animate-fade-in"
             style={{ animationDelay: "0.2s" }}
           >
             {/* Tabs */}
@@ -89,7 +89,7 @@ const Index = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm lg:text-base font-medium transition-colors whitespace-nowrap
                     ${activeTab === tab.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary"}`}
                 >
                   <tab.icon className="w-4 h-4" />
@@ -100,20 +100,20 @@ const Index = () => {
 
             {/* Search Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <Input placeholder="From" className="bg-secondary border-0" />
-              <Input placeholder="To" className="bg-secondary border-0" />
+              <Input placeholder="From" className="bg-secondary border-0 h-11 lg:h-12" />
+              <Input placeholder="To" className="bg-secondary border-0 h-11 lg:h-12" />
               <Input
                 type="date"
                 placeholder="Date"
-                className="bg-secondary border-0"
+                className="bg-secondary border-0 h-11 lg:h-12"
               />
               <Input
                 type="number"
                 placeholder="Guests"
                 min={1}
-                className="bg-secondary border-0"
+                className="bg-secondary border-0 h-11 lg:h-12"
               />
-              <Button variant="hero" className="w-full">
+              <Button variant="hero" className="w-full h-11 lg:h-12">
                 Search
               </Button>
             </div>
@@ -138,7 +138,7 @@ const Index = () => {
             </Link>
           </Button>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 md:gap-6">
           {destinations.map((d) => (
             <Link
               to="/destinations"
@@ -155,12 +155,12 @@ const Index = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="p-3">
-                <div className="flex items-center gap-1 text-sm font-semibold text-foreground">
-                  <MapPin className="w-3.5 h-3.5 text-accent" />
+              <div className="p-3 lg:p-4">
+                <div className="flex items-center gap-1 text-sm lg:text-base font-semibold text-foreground">
+                  <MapPin className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-primary" />
                   {d.name}
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs lg:text-sm text-muted-foreground mt-0.5">
                   {d.price}
                 </p>
               </div>
@@ -175,12 +175,12 @@ const Index = () => {
           <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground text-center mb-12">
             Our Services
           </h2>
-          <div className="grid grid-cols-2 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8">
             {services.map((s) => (
               <Link
                 to={s.link}
                 key={s.title}
-                className="bg-card rounded-xl p-8 text-center card-shadow hover:card-hover-shadow transition-shadow group"
+                className="bg-card rounded-xl p-6 lg:p-8 text-center card-shadow hover:card-hover-shadow transition-shadow group"
               >
                 <div className="w-16 h-16 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
                   <s.icon className="w-8 h-8 text-primary" />
@@ -188,7 +188,7 @@ const Index = () => {
                 <h3 className="font-display font-semibold text-lg text-foreground mb-3">
                   {s.title}
                 </h3>
-                <p className="text-base text-muted-foreground text-center">
+                <p className="text-sm lg:text-base text-muted-foreground text-center">
                   {s.desc}
                 </p>
               </Link>

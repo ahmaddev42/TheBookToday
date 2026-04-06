@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plane, Clock, ArrowRight } from "lucide-react";
+import flightsBg from "@/assets/dubai.jpg";
 
 const airlines = ["Emirates", "Qatar Airways", "Delta", "United", "Air Canada"];
 const mockFlights = [
@@ -20,43 +21,61 @@ const Flights = () => {
   return (
     <PageLayout>
       {/* Search */}
-      <section className="bg-primary py-8">
-        <div className="container mx-auto px-4">
-          <h1 className="font-display font-bold text-2xl text-primary-foreground mb-4">Search Flights</h1>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <Input placeholder="From" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50" />
-            <Input placeholder="To" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50" />
-            <Input type="date" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground" />
-            <Input type="date" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground" />
-            <Button variant="hero">Search</Button>
+      <section className="relative py-16 lg:py-20 overflow-hidden">
+        {/* Background Image */}
+        <img
+          src={flightsBg}
+          alt="Flights background"
+          className="absolute inset-0 w-full h-full object-cover"
+          width={1920}
+          height={400}
+        />
+        <div className="absolute inset-0 bg-primary/80" />
+        
+        {/* Content */}
+        <div className="relative z-10 container mx-auto px-4 lg:px-6">
+          <h1 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-2 text-center">
+            Search Flights
+          </h1>
+          <p className="text-primary-foreground/90 text-base lg:text-lg text-center mb-6 max-w-2xl mx-auto">
+            Find the best flight deals for your journey
+          </p>
+          <div className="max-w-5xl mx-auto bg-card rounded-2xl p-4 lg:p-6 search-shadow">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <Input placeholder="From" className="bg-secondary border-0 h-11 lg:h-12" />
+              <Input placeholder="To" className="bg-secondary border-0 h-11 lg:h-12" />
+              <Input type="date" className="bg-secondary border-0 h-11 lg:h-12" />
+              <Input type="date" className="bg-secondary border-0 h-11 lg:h-12" />
+              <Button variant="default" className="w-full h-11 lg:h-12">Search</Button>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="container mx-auto px-4 lg:px-6 py-8 lg:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-4 xl:grid-cols-5 gap-6 lg:gap-8">
           {/* Filters */}
-          <aside className="bg-card rounded-xl p-5 card-shadow h-fit">
-            <h3 className="font-display font-semibold text-foreground mb-4">Filters</h3>
+          <aside className="bg-card rounded-xl p-5 lg:p-6 card-shadow h-fit lg:col-span-1">
+            <h3 className="font-display font-semibold text-base lg:text-lg text-foreground mb-4">Filters</h3>
             <div className="mb-5">
-              <label className="text-sm font-medium text-foreground mb-2 block">Max Price: ${priceMax}</label>
-              <input type="range" min={100} max={1500} value={priceMax} onChange={(e) => setPriceMax(Number(e.target.value))} className="w-full accent-accent" />
+              <label className="text-sm lg:text-base font-medium text-foreground mb-2 block">Max Price: ${priceMax}</label>
+              <input type="range" min={100} max={1500} value={priceMax} onChange={(e) => setPriceMax(Number(e.target.value))} className="w-full accent-primary" />
             </div>
             <div className="mb-5">
-              <label className="text-sm font-medium text-foreground mb-2 block">Stops</label>
+              <label className="text-sm lg:text-base font-medium text-foreground mb-2 block">Stops</label>
               <div className="space-y-2">
                 {["Non-stop", "1 Stop", "2+ Stops"].map((s) => (
-                  <label key={s} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <label key={s} className="flex items-center gap-2 text-sm lg:text-base text-muted-foreground">
                     <Checkbox /> {s}
                   </label>
                 ))}
               </div>
             </div>
             <div>
-              <label className="text-sm font-medium text-foreground mb-2 block">Airlines</label>
+              <label className="text-sm lg:text-base font-medium text-foreground mb-2 block">Airlines</label>
               <div className="space-y-2">
                 {airlines.map((a) => (
-                  <label key={a} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <label key={a} className="flex items-center gap-2 text-sm lg:text-base text-muted-foreground">
                     <Checkbox /> {a}
                   </label>
                 ))}
@@ -65,7 +84,7 @@ const Flights = () => {
           </aside>
 
           {/* Results */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-3 xl:col-span-4 space-y-4 lg:space-y-5">
             {mockFlights.filter((f) => f.price <= priceMax).map((f) => (
               <div key={f.id} className="bg-card rounded-xl p-5 card-shadow hover:card-hover-shadow transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -94,7 +113,7 @@ const Flights = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <p className="text-xl font-bold text-accent">${f.price}</p>
+                  <p className="text-xl font-bold text-primary">${f.price}</p>
                   <Button>Book Now</Button>
                 </div>
               </div>

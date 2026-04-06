@@ -19,26 +19,26 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 lg:px-6">
         {/* Top Row */}
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 lg:h-18">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-              <Plane className="w-5 h-5 text-primary-foreground" />
+            <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-primary flex items-center justify-center">
+              <Plane className="w-5 h-5 lg:w-6 lg:h-6 text-primary-foreground" />
             </div>
-            <span className="font-display font-bold text-xl text-foreground">
+            <span className="font-display font-bold text-xl lg:text-2xl text-foreground">
               The Book Today
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" asChild>
+          <div className="hidden md:flex items-center gap-3 lg:gap-4">
+            <Button variant="ghost" asChild className="text-base">
               <Link to="/become-host">Become a Host</Link>
             </Button>
-            <Button variant="outline" asChild>
+            <Button variant="outline" asChild className="text-base">
               <Link to="/auth">Sign In</Link>
             </Button>
-            <Button asChild>
+            <Button asChild className="text-base">
               <Link to="/auth?tab=register">Register</Link>
             </Button>
           </div>
@@ -56,12 +56,12 @@ const Header = () => {
         </div>
 
         {/* Nav Row */}
-        <nav className="hidden md:flex items-center justify-center gap-1 pb-2 -mt-1 overflow-x-auto">
+        <nav className="hidden md:flex items-center justify-center gap-1 lg:gap-2 pb-2 -mt-1 overflow-x-auto">
           {navItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className={`px-3 py-1.5 text-base font-medium rounded-md transition-colors whitespace-nowrap
+              className={`px-3 lg:px-4 py-1.5 lg:py-2 text-sm lg:text-base font-medium rounded-md transition-colors whitespace-nowrap
                 ${
                   location.pathname === item.path
                     ? "text-primary bg-primary/5"
