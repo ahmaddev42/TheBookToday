@@ -4,6 +4,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plane, Hotel, Car, ArrowRight, MapPin, Star, Tag } from "lucide-react";
+import { FaPlane, FaHotel, FaCar, FaArrowRight } from "react-icons/fa";
 import heroBg from "@/assets/hero-bg.jpg";
 import dubaiImg from "@/assets/dubai.jpg";
 import parisImg from "@/assets/paris.jpg";
@@ -25,10 +26,10 @@ const destinations = [
 ];
 
 const services = [
-  { icon: Plane, title: "Flights", desc: "Find the best flight deals worldwide", link: "/flights" },
-  { icon: Hotel, title: "Hotels", desc: "Book stays from luxury to budget-friendly", link: "/hotels" },
-  { icon: Car, title: "Car Rentals", desc: "Rent cars at the best prices", link: "/car-rentals" },
-  { icon: ArrowRight, title: "Transfers", desc: "Seamless airport and city transfers", link: "/transfers" },
+  { icon: FaPlane, title: "Flights", desc: "Find the best flight deals worldwide with our comprehensive booking platform. We offer competitive prices and a wide selection of airlines to suit every budget. Book your flights with ease and enjoy seamless travel experiences. Our 24/7 customer support is always ready to assist with any booking needs.", link: "/flights" },
+  { icon: FaHotel, title: "Hotels", desc: "Book stays from luxury resorts to budget-friendly accommodations with our extensive hotel network. We partner with top-rated hotels worldwide to provide you with the best options. Enjoy exclusive deals and member discounts on your hotel bookings. Our platform offers detailed reviews and photos to help you choose the perfect stay.", link: "/hotels" },
+  { icon: FaCar, title: "Car Rentals", desc: "Rent cars at the best prices from leading rental companies around the globe. Choose from a variety of vehicles including economy, luxury, and SUVs for your travel needs. Our platform ensures transparent pricing with no hidden fees. Enjoy flexible pickup and drop-off locations at airports and city centers.", link: "/car-rentals" },
+  { icon: FaArrowRight, title: "Transfers", desc: "Seamless airport and city transfers to make your journey stress-free from start to finish. Our professional drivers ensure punctual and safe transportation services. Book private transfers, shared shuttles, or luxury vehicles as per your preference. We offer 24/7 availability for all your transfer needs worldwide.", link: "/transfers" },
 ];
 
 const Index = () => {
@@ -104,17 +105,17 @@ const Index = () => {
       </section>
 
       {/* Services */}
-      <section className="bg-secondary/50 py-16">
+      <section className="bg-secondary/50 py-20">
         <div className="container mx-auto px-4">
-          <h2 className="font-display font-bold text-2xl md:text-3xl text-foreground text-center mb-10">Our Services</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground text-center mb-12">Our Services</h2>
+          <div className="grid grid-cols-2 gap-6 md:gap-8">
             {services.map((s) => (
-              <Link to={s.link} key={s.title} className="bg-card rounded-xl p-6 text-center card-shadow hover:card-hover-shadow transition-shadow group">
-                <div className="w-14 h-14 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <s.icon className="w-7 h-7 text-primary" />
+              <Link to={s.link} key={s.title} className="bg-card rounded-xl p-8 text-center card-shadow hover:card-hover-shadow transition-shadow group">
+                <div className="w-16 h-16 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                  <s.icon className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="font-display font-semibold text-foreground mb-1">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+                <h3 className="font-display font-semibold text-lg text-foreground mb-3">{s.title}</h3>
+                <p className="text-base text-muted-foreground">{s.desc}</p>
               </Link>
             ))}
           </div>
