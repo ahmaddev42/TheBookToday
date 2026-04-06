@@ -5,10 +5,46 @@ import { Car, Clock, Users } from "lucide-react";
 import airportTransfersBg from "@/assets/toronto.jpg";
 
 const transferOptions = [
-  { id: 1, type: "Sedan", seats: 3, price: 45, time: "30 min", desc: "Comfortable sedan for up to 3 passengers" },
-  { id: 2, type: "SUV", seats: 5, price: 65, time: "30 min", desc: "Spacious SUV for families and groups" },
-  { id: 3, type: "Van", seats: 8, price: 85, time: "35 min", desc: "Large van for groups with luggage" },
-  { id: 4, type: "Luxury Sedan", seats: 3, price: 95, time: "30 min", desc: "Premium experience with luxury vehicle" },
+  { 
+    id: 1, 
+    type: "Sedan", 
+    seats: 3, 
+    price: 45, 
+    time: "30 min", 
+    desc: "Comfortable sedan for up to 3 passengers",
+    img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
+    gradient: "from-blue-500 to-blue-600",
+  },
+  { 
+    id: 2, 
+    type: "SUV", 
+    seats: 5, 
+    price: 65, 
+    time: "30 min", 
+    desc: "Spacious SUV for families and groups",
+    img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
+    gradient: "from-blue-500 to-blue-600",
+  },
+  { 
+    id: 3, 
+    type: "Van", 
+    seats: 8, 
+    price: 85, 
+    time: "35 min", 
+    desc: "Large van for groups with luggage",
+    img: "https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800&q=80",
+    gradient: "from-blue-500 to-blue-600",
+  },
+  { 
+    id: 4, 
+    type: "Luxury Sedan", 
+    seats: 3, 
+    price: 95, 
+    time: "30 min", 
+    desc: "Premium experience with luxury vehicle",
+    img: "https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=800&q=80",
+    gradient: "from-blue-500 to-blue-600",
+  },
 ];
 
 const AirportTransfers = () => (
@@ -44,31 +80,73 @@ const AirportTransfers = () => (
     </section>
 
     <div className="container mx-auto px-4 lg:px-6 py-8 lg:py-12">
-      <h2 className="font-display font-bold text-xl lg:text-2xl text-foreground mb-6">Available Transfer Options</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
-        {transferOptions.map((t) => (
-          <div key={t.id} className="bg-card rounded-xl p-6 card-shadow hover:card-hover-shadow transition-shadow">
-            <div className="flex items-start justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Car className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-display font-semibold text-foreground">{t.type}</h3>
-                  <p className="text-sm text-muted-foreground">{t.desc}</p>
-                </div>
+      <div className="text-center mb-10">
+        <h2 className="font-display font-bold text-2xl lg:text-3xl text-foreground mb-3">
+          Choose Your Perfect Ride
+        </h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto">
+          Select from our premium fleet of vehicles for a comfortable and reliable airport transfer experience
+        </p>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+        {transferOptions.map((t, index) => (
+          <div 
+            key={t.id} 
+            className="group relative bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-2"
+            style={{ animationDelay: `${index * 0.1}s` }}
+          >
+            {/* Car Image */}
+            <div className="relative h-48 overflow-hidden">
+              <img 
+                src={t.img} 
+                alt={t.type}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className={`absolute inset-0 bg-gradient-to-t ${t.gradient} opacity-20 group-hover:opacity-30 transition-opacity duration-500`} />
+              
+              {/* Price Badge */}
+              <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                <p className="text-2xl font-bold text-primary">${t.price}</p>
               </div>
             </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1"><Users className="w-4 h-4" />{t.seats} passengers</span>
-                <span className="flex items-center gap-1"><Clock className="w-4 h-4" />~{t.time}</span>
+
+            {/* Content */}
+            <div className="p-6">
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center gap-3">
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${t.gradient} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-500`}>
+                    <Car className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-xl text-foreground group-hover:text-primary transition-colors">
+                      {t.type}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">{t.desc}</p>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-3">
-                <p className="text-xl font-bold text-primary">${t.price}</p>
-                <Button size="sm">Book Now</Button>
+
+              {/* Features */}
+              <div className="flex items-center gap-6 mb-4 pt-4 border-t border-border">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Users className="w-5 h-5 text-primary" />
+                  <span className="text-sm font-medium">{t.seats} Passengers</span>
+                </div>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Clock className="w-5 h-5 text-primary" />
+                  <span className="text-sm font-medium">~{t.time}</span>
+                </div>
               </div>
+
+              {/* Book Button */}
+              <Button className="w-full group-hover:shadow-lg transition-shadow duration-300">
+                Book Now
+              </Button>
             </div>
+
+            {/* Decorative Element */}
+            <div className={`absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r ${t.gradient} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500`} />
           </div>
         ))}
       </div>

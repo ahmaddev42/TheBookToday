@@ -30,24 +30,28 @@ const services = [
     title: "Flights",
     desc: "Find the best flight deals worldwide with competitive prices and a wide selection of airlines. Book your flights with ease and enjoy seamless travel experiences with 24/7 customer support.",
     link: "/flights",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     icon: Hotel,
     title: "Hotels",
     desc: "Book stays from luxury resorts to budget-friendly accommodations with top-rated hotels. Enjoy exclusive deals, member discounts, and detailed reviews for the perfect stay.",
     link: "/hotels",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     icon: Car,
     title: "Car Rentals",
     desc: "Rent cars at the best prices from leading companies with transparent pricing and no hidden fees. Choose from economy to luxury vehicles with flexible pickup options.",
     link: "/car-rentals",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     icon: ArrowRight,
     title: "Transfers",
     desc: "Seamless airport and city transfers with professional drivers and 24/7 availability. Book private transfers, shared shuttles, or luxury vehicles for stress-free journeys.",
     link: "/transfers",
+    gradient: "from-blue-500 to-blue-600",
   },
 ];
 
@@ -138,7 +142,7 @@ const Index = () => {
             </Link>
           </Button>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-6">
           {destinations.map((d) => (
             <Link
               to="/destinations"
@@ -172,25 +176,51 @@ const Index = () => {
       {/* Services */}
       <section className="bg-secondary/50 py-20">
         <div className="container mx-auto px-4">
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground text-center mb-12">
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground text-center mb-4">
             Our Services
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8">
-            {services.map((s) => (
+          <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
+            Discover our comprehensive travel solutions designed to make your journey unforgettable
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto">
+            {services.map((s, index) => (
               <Link
                 to={s.link}
                 key={s.title}
-                className="bg-card rounded-xl p-6 lg:p-8 text-center card-shadow hover:card-hover-shadow transition-shadow group"
+                className="group relative bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-2"
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="w-16 h-16 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                  <s.icon className="w-8 h-8 text-primary" />
+                {/* Gradient Background */}
+                <div className="absolute inset-0">
+                  <div className={`absolute inset-0 bg-gradient-to-br ${s.gradient} opacity-5 group-hover:opacity-10 transition-opacity duration-500`} />
                 </div>
-                <h3 className="font-display font-semibold text-lg text-foreground mb-3">
-                  {s.title}
-                </h3>
-                <p className="text-sm lg:text-base text-muted-foreground text-center">
-                  {s.desc}
-                </p>
+
+                {/* Content */}
+                <div className="relative p-8">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${s.gradient} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500`}>
+                      <s.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-display font-bold text-xl text-foreground mb-2 group-hover:text-primary transition-colors">
+                        {s.title}
+                      </h3>
+                      <div className="w-12 h-1 bg-gradient-to-r from-primary to-transparent rounded-full group-hover:w-24 transition-all duration-500" />
+                    </div>
+                  </div>
+                  
+                  <p className="text-muted-foreground leading-relaxed mb-4">
+                    {s.desc}
+                  </p>
+
+                  <div className="flex items-center gap-2 text-primary font-semibold group-hover:gap-4 transition-all duration-300">
+                    <span>Explore Now</span>
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                  </div>
+                </div>
+
+                {/* Decorative Corner Element */}
+                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${s.gradient} opacity-10 blur-3xl group-hover:opacity-20 transition-opacity duration-500`} />
               </Link>
             ))}
           </div>

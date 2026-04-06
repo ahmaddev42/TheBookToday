@@ -7,11 +7,56 @@ import { Car, Fuel, Users } from "lucide-react";
 import carRentalsBg from "@/assets/newyork.jpg";
 
 const mockCars = [
-  { id: 1, model: "Toyota Camry", type: "Sedan", fuel: "Petrol", seats: 5, price: 45, transmission: "Automatic" },
-  { id: 2, model: "BMW X5", type: "SUV", fuel: "Diesel", seats: 7, price: 95, transmission: "Automatic" },
-  { id: 3, model: "Honda Civic", type: "Sedan", fuel: "Hybrid", seats: 5, price: 38, transmission: "Automatic" },
-  { id: 4, model: "Mercedes Sprinter", type: "Van", fuel: "Diesel", seats: 12, price: 120, transmission: "Manual" },
-  { id: 5, model: "Tesla Model 3", type: "Sedan", fuel: "Electric", seats: 5, price: 65, transmission: "Automatic" },
+  { 
+    id: 1, 
+    model: "Toyota Camry", 
+    type: "Sedan", 
+    fuel: "Petrol", 
+    seats: 5, 
+    price: 45, 
+    transmission: "Automatic",
+    img: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=80",
+  },
+  { 
+    id: 2, 
+    model: "BMW X5", 
+    type: "SUV", 
+    fuel: "Diesel", 
+    seats: 7, 
+    price: 95, 
+    transmission: "Automatic",
+    img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
+  },
+  { 
+    id: 3, 
+    model: "Honda Civic", 
+    type: "Sedan", 
+    fuel: "Hybrid", 
+    seats: 5, 
+    price: 38, 
+    transmission: "Automatic",
+    img: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80",
+  },
+  { 
+    id: 4, 
+    model: "Mercedes Sprinter", 
+    type: "Van", 
+    fuel: "Diesel", 
+    seats: 12, 
+    price: 120, 
+    transmission: "Manual",
+    img: "https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800&q=80",
+  },
+  { 
+    id: 5, 
+    model: "Tesla Model 3", 
+    type: "Sedan", 
+    fuel: "Electric", 
+    seats: 5, 
+    price: 65, 
+    transmission: "Automatic",
+    img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80",
+  },
 ];
 
 const CarRentals = () => {
@@ -75,26 +120,63 @@ const CarRentals = () => {
             </div>
           </aside>
 
-          <div className="lg:col-span-3 xl:col-span-4 space-y-4 lg:space-y-5">
+          <div className="lg:col-span-3 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {mockCars.filter((c) => c.price <= priceMax).map((c) => (
-              <div key={c.id} className="bg-card rounded-xl p-5 card-shadow hover:card-hover-shadow transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Car className="w-7 h-7 text-primary" />
+              <div key={c.id} className="group bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-2">
+                {/* Car Image */}
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={c.img} 
+                    alt={c.model}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-500/30 to-transparent" />
+                  
+                  {/* Price Badge */}
+                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                    <p className="text-xl font-bold text-primary">${c.price}<span className="text-sm font-normal">/day</span></p>
                   </div>
-                  <div>
-                    <p className="font-semibold text-foreground">{c.model}</p>
-                    <p className="text-sm text-muted-foreground">{c.type} · {c.transmission}</p>
+
+                  {/* Type Badge */}
+                  <div className="absolute bottom-4 left-4 bg-blue-500 rounded-full px-4 py-1.5 shadow-lg">
+                    <p className="text-sm font-semibold text-white">{c.type}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                  <span className="flex items-center gap-1"><Users className="w-4 h-4" />{c.seats} seats</span>
-                  <span className="flex items-center gap-1"><Fuel className="w-4 h-4" />{c.fuel}</span>
+
+                {/* Content */}
+                <div className="p-5">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                      <Car className="w-6 h-6 text-blue-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors">
+                        {c.model}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">{c.transmission}</p>
+                    </div>
+                  </div>
+
+                  {/* Features */}
+                  <div className="flex items-center justify-between mb-5 pt-4 border-t border-border">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Users className="w-5 h-5 text-blue-500" />
+                      <span className="text-sm font-medium">{c.seats} Seats</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Fuel className="w-5 h-5 text-blue-500" />
+                      <span className="text-sm font-medium">{c.fuel}</span>
+                    </div>
+                  </div>
+
+                  {/* Book Button */}
+                  <Button className="w-full group-hover:shadow-lg transition-shadow duration-300">
+                    Rent Now
+                  </Button>
                 </div>
-                <div className="flex items-center gap-4">
-                  <p className="text-xl font-bold text-primary">${c.price}<span className="text-sm font-normal text-muted-foreground">/day</span></p>
-                  <Button>Book Now</Button>
-                </div>
+
+                {/* Decorative Bottom Bar */}
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
               </div>
             ))}
           </div>

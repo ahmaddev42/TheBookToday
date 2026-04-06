@@ -8,11 +8,66 @@ import flightsBg from "@/assets/dubai.jpg";
 
 const airlines = ["Emirates", "Qatar Airways", "Delta", "United", "Air Canada"];
 const mockFlights = [
-  { id: 1, airline: "Emirates", from: "Dubai", to: "London", depart: "08:00", arrive: "14:30", duration: "7h 30m", stops: "Non-stop", price: 450 },
-  { id: 2, airline: "Qatar Airways", from: "Doha", to: "Paris", depart: "10:15", arrive: "16:45", duration: "6h 30m", stops: "Non-stop", price: 380 },
-  { id: 3, airline: "Delta", from: "New York", to: "Toronto", depart: "12:00", arrive: "14:30", duration: "2h 30m", stops: "Non-stop", price: 210 },
-  { id: 4, airline: "United", from: "Los Angeles", to: "Dubai", depart: "22:00", arrive: "20:30", duration: "16h 30m", stops: "1 Stop", price: 680 },
-  { id: 5, airline: "Air Canada", from: "Toronto", to: "London", depart: "19:00", arrive: "07:30", duration: "7h 30m", stops: "Non-stop", price: 520 },
+  { 
+    id: 1, 
+    airline: "Emirates", 
+    from: "Dubai", 
+    to: "London", 
+    depart: "08:00", 
+    arrive: "14:30", 
+    duration: "7h 30m", 
+    stops: "Non-stop", 
+    price: 450,
+    img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
+  },
+  { 
+    id: 2, 
+    airline: "Qatar Airways", 
+    from: "Doha", 
+    to: "Paris", 
+    depart: "10:15", 
+    arrive: "16:45", 
+    duration: "6h 30m", 
+    stops: "Non-stop", 
+    price: 380,
+    img: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=800&q=80",
+  },
+  { 
+    id: 3, 
+    airline: "Delta", 
+    from: "New York", 
+    to: "Toronto", 
+    depart: "12:00", 
+    arrive: "14:30", 
+    duration: "2h 30m", 
+    stops: "Non-stop", 
+    price: 210,
+    img: "https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=80",
+  },
+  { 
+    id: 4, 
+    airline: "United", 
+    from: "Los Angeles", 
+    to: "Dubai", 
+    depart: "22:00", 
+    arrive: "20:30", 
+    duration: "16h 30m", 
+    stops: "1 Stop", 
+    price: 680,
+    img: "https://images.unsplash.com/photo-1569629743817-70d8db6c323b?w=800&q=80",
+  },
+  { 
+    id: 5, 
+    airline: "Air Canada", 
+    from: "Toronto", 
+    to: "London", 
+    depart: "19:00", 
+    arrive: "07:30", 
+    duration: "7h 30m", 
+    stops: "Non-stop", 
+    price: 520,
+    img: "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=800&q=80",
+  },
 ];
 
 const Flights = () => {
@@ -84,38 +139,68 @@ const Flights = () => {
           </aside>
 
           {/* Results */}
-          <div className="lg:col-span-3 xl:col-span-4 space-y-4 lg:space-y-5">
+          <div className="lg:col-span-3 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {mockFlights.filter((f) => f.price <= priceMax).map((f) => (
-              <div key={f.id} className="bg-card rounded-xl p-5 card-shadow hover:card-hover-shadow transition-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Plane className="w-6 h-6 text-primary" />
+              <div key={f.id} className="group bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-2">
+                {/* Flight Image */}
+                <div className="relative h-40 overflow-hidden">
+                  <img 
+                    src={f.img} 
+                    alt={f.airline}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-500/30 to-transparent" />
+                  
+                  {/* Price Badge */}
+                  <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+                    <p className="text-xl font-bold text-primary">${f.price}</p>
                   </div>
-                  <div>
-                    <p className="font-semibold text-foreground">{f.airline}</p>
-                    <p className="text-sm text-muted-foreground">{f.from} → {f.to}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-6 text-sm">
-                  <div className="text-center">
-                    <p className="font-semibold text-foreground">{f.depart}</p>
-                    <p className="text-muted-foreground text-xs">{f.from}</p>
-                  </div>
-                  <div className="flex flex-col items-center">
-                    <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                    <p className="text-xs text-muted-foreground">{f.duration}</p>
-                    <div className="w-16 h-px bg-border" />
-                    <p className="text-xs text-muted-foreground">{f.stops}</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="font-semibold text-foreground">{f.arrive}</p>
-                    <p className="text-muted-foreground text-xs">{f.to}</p>
+
+                  {/* Airline Badge */}
+                  <div className="absolute bottom-4 left-4 bg-blue-500 rounded-full px-4 py-1.5 shadow-lg">
+                    <p className="text-sm font-semibold text-white">{f.airline}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <p className="text-xl font-bold text-primary">${f.price}</p>
-                  <Button>Book Now</Button>
+
+                {/* Content */}
+                <div className="p-5">
+                  {/* Route */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-center flex-1">
+                      <p className="text-2xl font-bold text-foreground">{f.depart}</p>
+                      <p className="text-sm text-muted-foreground">{f.from}</p>
+                    </div>
+                    <div className="flex flex-col items-center px-4">
+                      <Plane className="w-5 h-5 text-blue-500 mb-1" />
+                      <div className="w-16 h-px bg-blue-500" />
+                      <p className="text-xs text-muted-foreground mt-1">{f.duration}</p>
+                    </div>
+                    <div className="text-center flex-1">
+                      <p className="text-2xl font-bold text-foreground">{f.arrive}</p>
+                      <p className="text-sm text-muted-foreground">{f.to}</p>
+                    </div>
+                  </div>
+
+                  {/* Details */}
+                  <div className="flex items-center justify-between pt-4 border-t border-border mb-4">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Clock className="w-4 h-4 text-blue-500" />
+                      <span className="text-sm">{f.stops}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <ArrowRight className="w-4 h-4 text-blue-500" />
+                      <span className="text-sm text-muted-foreground">Direct</span>
+                    </div>
+                  </div>
+
+                  {/* Book Button */}
+                  <Button className="w-full group-hover:shadow-lg transition-shadow duration-300">
+                    Book Flight <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Button>
                 </div>
+
+                {/* Decorative Bottom Bar */}
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
               </div>
             ))}
           </div>

@@ -78,7 +78,7 @@ const Hotels = () => {
             </div>
           </aside>
 
-          <div className="lg:col-span-3 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
+          <div className="lg:col-span-3 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 max-w-4xl mx-auto">
             {mockHotels.filter((h) => h.price <= priceMax).map((h) => (
               <div key={h.id} className="bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group">
                 <div className="aspect-[16/10] overflow-hidden">
