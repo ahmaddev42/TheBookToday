@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LayoutDashboard, Users, BookOpen, Building2, Handshake, CreditCard, Tag, HelpCircle, LogOut, Menu, X, TrendingUp, UserPlus } from "lucide-react";
+import { getCurrentUser, clearCurrentUser } from "@/utils/auth";
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard", id: "dashboard" },
@@ -40,6 +41,13 @@ const mockSupport = [
 const Admin = () => {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
+  const currentUser = getCurrentUser();
+
+  const handleLogout = () => {
+    clearCurrentUser();
+    navigate("/auth");
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -49,7 +57,7 @@ const Admin = () => {
         </button>
         <span className="font-display font-bold text-lg text-primary-foreground">Admin Panel</span>
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-sm text-primary-foreground/70 hidden sm:block">Admin</span>
+          <span className="text-sm text-primary-foreground/70 hidden sm:block">{currentUser?.name || "Admin"}</span>
           <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-foreground/10" asChild><Link to="/">Home</Link></Button>
         </div>
       </header>
@@ -67,8 +75,8 @@ const Admin = () => {
               </button>
             ))}
             <hr className="my-3 border-border" />
-            <Button variant="ghost" className="w-full justify-start text-muted-foreground" asChild>
-              <Link to="/"><LogOut className="w-4 h-4 mr-2" />Logout</Link>
+            <Button variant="ghost" className="w-full justify-start text-muted-foreground" onClick={handleLogout}>
+              <LogOut className="w-4 h-4 mr-2" />Logout
             </Button>
           </nav>
         </aside>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
+import { authenticateUser, registerUser, setCurrentUser } from "@/utils/auth";
 
 const Auth = () => {
   const [searchParams] = useSearchParams();
@@ -13,22 +14,88 @@ const Auth = () => {
     searchParams.get("tab") === "register" ? "register" : "signin";
   const { toast } = useToast();
 
+  // Sign In form state
+  const [signInEmail, setSignInEmail] = useState("");
+  const [signInPassword, setSignInPassword] = useState("");
+
+  // Register form state
+  const [registerName, setRegisterName] = useState("");
+  const [registerEmail, setRegisterEmail] = useState("");
+  const [registerPhone, setRegisterPhone] = useState("");
+  const [registerPassword, setRegisterPassword] = useState("");
+  const [registerConfirmPassword, setRegisterConfirmPassword] = useState("");
+
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Signed in successfully!",
-      description: "Redirecting to dashboard...",
-    });
-    navigate("/dashboard");
+
+    // Authenticate user
+    const user = authenticateUser(signInEmail, signInPassword);
+
+    if (!user) {
+      toast({
+        title: "Login Failed",
+        description: "Invalid email or password. Please try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Set user in localStorage
+    setCurrentUser(user);
+
+    if (user.role === "admin") {
+      toast({
+        title: "Admin signed in successfully!",
+        description: `Welcome back, ${user.name}!`,
+      });
+      navigate("/admin");
+    } else {
+      toast({
+        title: "Signed in successfully!",
+        description: `Welcome back, ${user.name}!`,
+      });
+      navigate("/dashboard");
+    }
   };
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate passwords match
+    if (registerPassword !== registerConfirmPassword) {
+      toast({
+        title: "Registration Failed",
+        description: "Passwords do not match.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Register user
+    const user = registerUser(
+      registerName,
+      registerEmail,
+      registerPassword,
+      registerPhone
+    );
+
+    if (!user) {
+      toast({
+        title: "Registration Failed",
+        description: "Email already exists. Please sign in instead.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Set user in localStorage
+    setCurrentUser(user);
+
     toast({
       title: "Account created!",
-      description: "Welcome to The Book Today.",
+      description: `Welcome to The Book Today, ${user.name}!`,
     });
-    navigate("/auth");
+    navigate("/dashboard");
   };
 
   return (
@@ -39,6 +106,22 @@ const Auth = () => {
             <h1 className="font-display font-bold text-2xl text-foreground text-center mb-6">
               Welcome
             </h1>
+
+            {/* Sample Credentials Info */}
+            <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
+              <p className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
+                Sample Login Credentials:
+              </p>
+              <div className="text-xs text-blue-800 dark:text-blue-200 space-y-1">
+                <p>
+                  <strong>User:</strong> user@example.com / user123
+                </p>
+                <p>
+                  <strong>Admin:</strong> admin@example.com / admin123
+                </p>
+              </div>
+            </div>
+
             <Tabs defaultValue={defaultTab}>
               <TabsList className="grid w-full grid-cols-2 mb-6">
                 <TabsTrigger value="signin">Sign In</TabsTrigger>
@@ -47,8 +130,21 @@ const Auth = () => {
 
               <TabsContent value="signin">
                 <form onSubmit={handleSignIn} className="space-y-4">
-                  <Input type="email" placeholder="Email" required />
-                  <Input type="password" placeholder="Password" required />
+                  <Input
+                    type="email"
+                    placeholder="Email"
+                    required
+                    value={signInEmail}
+                    onChange={(e) => setSignInEmail(e.target.value)}
+                  />
+                  <Input
+                    type="password"
+                    placeholder="Password"
+                    required
+                    value={signInPassword}
+                    onChange={(e) => setSignInPassword(e.target.value)}
+                  />
+
                   <div className="text-right">
                     <Button variant="link" className="p-0 h-auto text-sm">
                       Forgot Password?
@@ -98,14 +194,39 @@ const Auth = () => {
 
               <TabsContent value="register">
                 <form onSubmit={handleRegister} className="space-y-4">
-                  <Input placeholder="Full Name" required />
-                  <Input type="email" placeholder="Email" required />
-                  <Input type="tel" placeholder="Phone Number" required />
-                  <Input type="password" placeholder="Password" required />
+                  <Input
+                    placeholder="Full Name"
+                    required
+                    value={registerName}
+                    onChange={(e) => setRegisterName(e.target.value)}
+                  />
+                  <Input
+                    type="email"
+                    placeholder="Email"
+                    required
+                    value={registerEmail}
+                    onChange={(e) => setRegisterEmail(e.target.value)}
+                  />
+                  <Input
+                    type="tel"
+                    placeholder="Phone Number"
+                    required
+                    value={registerPhone}
+                    onChange={(e) => setRegisterPhone(e.target.value)}
+                  />
+                  <Input
+                    type="password"
+                    placeholder="Password"
+                    required
+                    value={registerPassword}
+                    onChange={(e) => setRegisterPassword(e.target.value)}
+                  />
                   <Input
                     type="password"
                     placeholder="Confirm Password"
                     required
+                    value={registerConfirmPassword}
+                    onChange={(e) => setRegisterConfirmPassword(e.target.value)}
                   />
                   <Button type="submit" className="w-full" size="lg">
                     Create Account

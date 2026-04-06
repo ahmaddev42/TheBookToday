@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -18,6 +18,7 @@ import {
   X,
   Car,
 } from "lucide-react";
+import { getCurrentUser, clearCurrentUser } from "@/utils/auth";
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard", id: "dashboard" },
@@ -58,6 +59,13 @@ const Dashboard = () => {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [bookingFilter, setBookingFilter] = useState("All");
+  const navigate = useNavigate();
+  const currentUser = getCurrentUser();
+
+  const handleLogout = () => {
+    clearCurrentUser();
+    navigate("/auth");
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -78,7 +86,7 @@ const Dashboard = () => {
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <span className="text-sm text-muted-foreground hidden sm:block">
-            Welcome, John
+            Welcome, {currentUser?.name || "User"}
           </span>
           <Button variant="ghost" size="sm" asChild>
             <Link to="/">Home</Link>
@@ -109,12 +117,10 @@ const Dashboard = () => {
             <Button
               variant="ghost"
               className="w-full justify-start text-muted-foreground"
-              asChild
+              onClick={handleLogout}
             >
-              <Link to="/">
-                <LogOut className="w-4 h-4 mr-2" />
-                Logout
-              </Link>
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
             </Button>
           </nav>
         </aside>
@@ -126,7 +132,7 @@ const Dashboard = () => {
               {/* Welcome Banner */}
               <div className="bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-6 md:p-8 text-primary-foreground">
                 <h1 className="font-display font-bold text-3xl md:text-4xl mb-2">
-                  Welcome back, John! 👋
+                  Welcome back, {currentUser?.name || "User"}! 👋
                 </h1>
                 <p className="text-primary-foreground/90 text-lg mb-4">
                   Ready to plan your next adventure? Check out your upcoming
