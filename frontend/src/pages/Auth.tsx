@@ -107,21 +107,6 @@ const Auth = () => {
               Welcome
             </h1>
 
-            {/* Sample Credentials Info */}
-            <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
-              <p className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
-                Sample Login Credentials:
-              </p>
-              <div className="text-xs text-blue-800 dark:text-blue-200 space-y-1">
-                <p>
-                  <strong>User:</strong> user@example.com / user123
-                </p>
-                <p>
-                  <strong>Admin:</strong> admin@example.com / admin123
-                </p>
-              </div>
-            </div>
-
             <Tabs defaultValue={defaultTab}>
               <TabsList className="grid w-full grid-cols-2 mb-6">
                 <TabsTrigger value="signin">Sign In</TabsTrigger>
