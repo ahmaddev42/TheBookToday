@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plane, Clock, ArrowRight } from "lucide-react";
-import flightsBg from "@/assets/dubai.jpg";
+
+// Unsplash CDN URL for flights banner
+const flightsBg = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&h=400&fit=crop&q=80";
 
 const airlines = ["Emirates", "Qatar Airways", "Delta", "United", "Air Canada"];
 const mockFlights = [
@@ -18,7 +20,8 @@ const mockFlights = [
     duration: "7h 30m", 
     stops: "Non-stop", 
     price: 450,
-    img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=800&h=400&fit=crop&crop=center&q=90",
+    description: "Emirates is the flag carrier of the United Arab Emirates, based in Dubai. Known for luxury service and modern fleet, connecting passengers worldwide.",
   },
   { 
     id: 2, 
@@ -30,7 +33,8 @@ const mockFlights = [
     duration: "6h 30m", 
     stops: "Non-stop", 
     price: 380,
-    img: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=800&h=400&fit=crop&crop=center&q=90",
+    description: "Qatar Airways is the state-owned flag carrier of Qatar, based in Doha. Award-winning airline offering premium service and extensive global network.",
   },
   { 
     id: 3, 
@@ -42,7 +46,8 @@ const mockFlights = [
     duration: "2h 30m", 
     stops: "Non-stop", 
     price: 210,
-    img: "https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=800&h=400&fit=crop&crop=center&q=90",
+    description: "Delta Air Lines is a major American airline headquartered in Atlanta, Georgia. One of the world's largest airlines serving domestic and international routes.",
   },
   { 
     id: 4, 
@@ -54,7 +59,8 @@ const mockFlights = [
     duration: "16h 30m", 
     stops: "1 Stop", 
     price: 680,
-    img: "https://images.unsplash.com/photo-1569629743817-70d8db6c323b?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800&h=400&fit=crop&crop=center&q=90",
+    description: "United Airlines is a major American airline based in Chicago, Illinois. Extensive network across Americas, Europe, Asia, and the Middle East.",
   },
   { 
     id: 5, 
@@ -66,7 +72,8 @@ const mockFlights = [
     duration: "7h 30m", 
     stops: "Non-stop", 
     price: 520,
-    img: "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1569629743817-70d8db6c323b?w=800&h=400&fit=crop&crop=center&q=90",
+    description: "Air Canada is the flag carrier and largest airline of Canada, based in Montreal. Serving over 200 destinations worldwide with excellent service.",
   },
 ];
 
@@ -192,6 +199,11 @@ const Flights = () => {
                       <span className="text-sm text-muted-foreground">Direct</span>
                     </div>
                   </div>
+
+                  {/* Description */}
+                  <p className="text-xs text-muted-foreground mb-4 line-clamp-2 font-medium">
+                    {f.description}
+                  </p>
 
                   {/* Book Button */}
                   <Button className="w-full group-hover:shadow-lg transition-shadow duration-300">
