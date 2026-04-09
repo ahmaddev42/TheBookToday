@@ -26,19 +26,19 @@ const Header = () => {
             <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-[#003B95] flex items-center justify-center">
               <Plane className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
             </div>
-            <span className="font-bold text-[22px] lg:text-[24px] text-[#003B95]" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontWeight: 700, letterSpacing: '-0.02em' }}>
+            <span className="font-bold text-[#003B95]" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 500, fontSize: '18px', lineHeight: '20px' }}>
               The Book Today
             </span>
           </Link>
 
           <div className="hidden md:flex items-center gap-3 lg:gap-4">
-            <Button variant="outline" asChild className="text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
+            <Button variant="outline" asChild className="text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}>
               <Link to="/become-host">Become a Host</Link>
             </Button>
-            <Button variant="outline" asChild className="text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
+            <Button variant="outline" asChild className="text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}>
               <Link to="/auth">Sign In</Link>
             </Button>
-            <Button asChild className="bg-[#003B95] text-white hover:bg-[#002F7A]" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
+            <Button asChild className="bg-[#003B95] text-white hover:bg-[#002F7A]" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}>
               <Link to="/auth?tab=register">Register</Link>
             </Button>
           </div>
@@ -67,7 +67,7 @@ const Header = () => {
                     ? "text-[#003B95] bg-[#003B95]/10 font-medium"
                     : "text-gray-700 hover:text-[#003B95] hover:bg-gray-100"
                 }`}
-              style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '16px', fontWeight: location.pathname === item.path ? 700 : 600 }}
+              style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}
             >
               {item.label}
             </Link>
@@ -90,7 +90,7 @@ const Header = () => {
                       ? "text-[#003B95] bg-[#003B95]/10 font-medium"
                       : "text-gray-700 hover:text-[#003B95] hover:bg-gray-100"
                   }`}
-                style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '16px', fontWeight: location.pathname === item.path ? 700 : 600 }}
+                style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}
               >
                 {item.label}
               </Link>
@@ -100,17 +100,17 @@ const Header = () => {
               to="/become-host"
               onClick={() => setMobileOpen(false)}
               className="px-3 py-2.5 font-medium text-gray-700 hover:text-[#003B95] hover:bg-gray-100"
-              style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}
+              style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}
             >
               Become a Host
             </Link>
             <div className="flex gap-2 mt-2">
-              <Button variant="outline" className="flex-1 text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" asChild style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
+              <Button variant="outline" className="flex-1 text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" asChild style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}>
                 <Link to="/auth" onClick={() => setMobileOpen(false)}>
                   Sign In
                 </Link>
               </Button>
-              <Button className="flex-1 bg-[#003B95] text-white hover:bg-[#002F7A]" asChild style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
+              <Button className="flex-1 bg-[#003B95] text-white hover:bg-[#002F7A]" asChild style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: '20px' }}>
                 <Link
                   to="/auth?tab=register"
                   onClick={() => setMobileOpen(false)}

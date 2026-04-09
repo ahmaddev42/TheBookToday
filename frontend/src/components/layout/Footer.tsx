@@ -13,7 +13,7 @@ const Footer = () => (
             </div>
             <span className="font-bold text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 700, fontSize: '20px' }}>The Book Today</span>
           </div>
-          <p className="text-white/80 leading-relaxed" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px', lineHeight: '1.6' }}>
+          <p className="text-white leading-relaxed" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px', lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>
             Book flights, hotels & more easily. Your one-stop travel platform.
           </p>
         </div>
@@ -21,31 +21,31 @@ const Footer = () => (
         {/* Company */}
         <div>
           <h4 className="font-semibold mb-3 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 600, fontSize: '16px' }}>Company</h4>
-          <ul className="space-y-2 text-white/80" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400 }}>
-            <li><Link to="/" className="hover:text-white transition-colors">About Us</Link></li>
-            <li><Link to="/" className="hover:text-white transition-colors">Careers</Link></li>
-            <li><Link to="/" className="hover:text-white transition-colors">Blog</Link></li>
+          <ul className="space-y-2 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>
+            <li><Link to="/" className="hover:text-white/80 transition-colors">About Us</Link></li>
+            <li><Link to="/" className="hover:text-white/80 transition-colors">Careers</Link></li>
+            <li><Link to="/" className="hover:text-white/80 transition-colors">Blog</Link></li>
           </ul>
         </div>
 
         {/* Services */}
         <div>
           <h4 className="font-semibold mb-3 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 600, fontSize: '16px' }}>Services</h4>
-          <ul className="space-y-2 text-white/80" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400 }}>
-            <li><Link to="/flights" className="hover:text-white transition-colors">Flights</Link></li>
-            <li><Link to="/hotels" className="hover:text-white transition-colors">Hotels</Link></li>
-            <li><Link to="/car-rentals" className="hover:text-white transition-colors">Car Rentals</Link></li>
-            <li><Link to="/transfers" className="hover:text-white transition-colors">Transfers</Link></li>
+          <ul className="space-y-2 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>
+            <li><Link to="/flights" className="hover:text-white/80 transition-colors">Flights</Link></li>
+            <li><Link to="/hotels" className="hover:text-white/80 transition-colors">Hotels</Link></li>
+            <li><Link to="/car-rentals" className="hover:text-white/80 transition-colors">Car Rentals</Link></li>
+            <li><Link to="/transfers" className="hover:text-white/80 transition-colors">Transfers</Link></li>
           </ul>
         </div>
 
         {/* Support */}
         <div>
           <h4 className="font-semibold mb-3 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 600, fontSize: '16px' }}>Support</h4>
-          <ul className="space-y-2 text-white/80" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400 }}>
-            <li><Link to="/" className="hover:text-white transition-colors">Help Center</Link></li>
-            <li><Link to="/" className="hover:text-white transition-colors">Contact Us</Link></li>
-            <li><Link to="/" className="hover:text-white transition-colors">FAQs</Link></li>
+          <ul className="space-y-2 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>
+            <li><Link to="/" className="hover:text-white/80 transition-colors">Help Center</Link></li>
+            <li><Link to="/" className="hover:text-white/80 transition-colors">Contact Us</Link></li>
+            <li><Link to="/" className="hover:text-white/80 transition-colors">FAQs</Link></li>
           </ul>
         </div>
       </div>
@@ -56,7 +56,7 @@ const Footer = () => (
           <a href="#" className="text-white/70 hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
           <a href="#" className="text-white/70 hover:text-white transition-colors"><Twitter className="w-5 h-5" /></a>
         </div>
-        <p className="text-white/70" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400 }}>© 2026 The Book Today – All Rights Reserved</p>
+        <p className="text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>© 2026 The Book Today – All Rights Reserved</p>
       </div>
     </div>
   </footer>

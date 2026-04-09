@@ -85,19 +85,21 @@ const Destinations = () => (
 
     {/* Destination Cards */}
     <section className="container mx-auto px-4 py-12">
-      <div className="text-center mb-8">
+      <div className="text-center mb-8 animate-fade-in-down">
         <h2 className="font-display font-bold text-2xl lg:text-3xl text-foreground mb-3">
           Featured Destinations
         </h2>
-        <p className="text-muted-foreground max-w-3xl mx-auto font-medium">
+        <p className="text-muted-foreground max-w-3xl mx-auto" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '16px', fontWeight: 400, lineHeight: '24px' }}>
           From bustling cities to serene beaches, explore our handpicked destinations offering unique experiences, rich culture, and unforgettable memories. Whether you seek adventure, relaxation, or cultural immersion, find your ideal travel destination here.
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {destinations.map((d) => (
+        {destinations.map((d, index) => (
           <div
             key={d.name}
-            className="bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group"
+            className={`bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group ${
+              index % 2 === 0 ? 'animate-fade-in-left' : 'animate-fade-in-right'
+            } delay-${(index + 1) * 100}`}
           >
             <div className="aspect-[4/3] overflow-hidden">
               <img
@@ -121,8 +123,11 @@ const Destinations = () => (
                 size="sm"
                 variant="outline"
                 className="w-full group-hover:underline"
+                asChild
               >
-                Explore <ArrowRight className="w-4 h-4 ml-1" />
+                <Link to="/#popular-destinations">
+                  Explore <ArrowRight className="w-4 h-4 ml-1" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -133,14 +138,14 @@ const Destinations = () => (
     {/* Travel Guides */}
     <section className="bg-secondary/50 py-16">
       <div className="container mx-auto px-4">
-        <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-8 flex items-center gap-2 justify-center">
+        <h2 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-8 flex items-center gap-2 justify-center animate-fade-in-down">
           <BookOpen className="w-7 h-7 text-accent" /> Travel Guides & Tips
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {tips.map((t) => (
+          {tips.map((t, index) => (
             <div
               key={t.title}
-              className="bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group"
+              className={`bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group animate-fade-in-up delay-${(index + 1) * 100}`}
             >
               <div className="aspect-[16/9] overflow-hidden">
                 <img

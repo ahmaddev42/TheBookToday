@@ -89,7 +89,7 @@ const AirportTransfers = () => (
         <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
           Select from our premium fleet of vehicles for a comfortable and reliable airport transfer experience
         </p>
-        <p className="text-sm text-muted-foreground max-w-3xl mx-auto font-medium">
+        <p className="text-muted-foreground max-w-3xl mx-auto" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '16px', fontWeight: 400, lineHeight: '24px' }}>
           Our airport transfer service offers hassle-free transportation to and from the airport with professional drivers, flight tracking, meet-and-greet service, and flexible booking options. Whether you're traveling for business or leisure, we ensure a smooth and stress-free journey with on-time pickups and comfortable rides.
         </p>
       </div>

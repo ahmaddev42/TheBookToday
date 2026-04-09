@@ -129,8 +129,8 @@ const Index = () => {
       </section>
 
       {/* Popular Destinations */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="flex items-center justify-between mb-8">
+      <section id="popular-destinations" className="container mx-auto px-4 py-16">
+        <div className="flex items-center justify-between mb-8 animate-fade-in-down">
           <div>
             <h2 className="font-bold text-2xl md:text-3xl text-foreground" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 700, fontSize: '28px' }}>
               Popular Destinations
@@ -138,7 +138,7 @@ const Index = () => {
             <p className="text-muted-foreground mt-1" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px' }}>
               Explore trending travel spots
             </p>
-            <p className="text-sm text-muted-foreground mt-2 max-w-2xl font-medium">
+            <p className="text-muted-foreground mt-2 max-w-2xl" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '16px', fontWeight: 400, lineHeight: '24px' }}>
               Discover the world's most sought-after destinations with exclusive travel deals. From iconic landmarks to hidden gems, find your perfect getaway.
             </p>
           </div>
@@ -149,11 +149,13 @@ const Index = () => {
           </Button>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-6">
-          {destinations.map((d) => (
+          {destinations.map((d, index) => (
             <Link
               to="/destinations"
               key={d.name}
-              className="group rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow"
+              className={`group rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow ${
+                index % 2 === 0 ? 'animate-fade-in-left' : 'animate-fade-in-right'
+              } delay-${(index + 1) * 100}`}
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <img
@@ -170,7 +172,7 @@ const Index = () => {
                   <MapPin className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-primary" />
                   {d.name}
                 </div>
-                <p className="text-xs text-muted-foreground mb-2 font-medium line-clamp-2">{d.desc}</p>
+                <p className="text-muted-foreground mb-2 line-clamp-2" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px' }}>{d.desc}</p>
                 <p className="text-muted-foreground mt-0.5" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '12px', fontWeight: 400 }}>
                   {d.price}
                 </p>
@@ -183,10 +185,10 @@ const Index = () => {
       {/* Services */}
       <section className="bg-secondary/50 py-20">
         <div className="container mx-auto px-4">
-          <h2 className="font-bold text-3xl md:text-4xl text-foreground text-center mb-4" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 700, fontSize: '32px' }}>
+          <h2 className="font-bold text-3xl md:text-4xl text-foreground text-center mb-4 animate-fade-in-down" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 700, fontSize: '32px' }}>
             Our Services
           </h2>
-          <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px' }}>
+          <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto animate-fade-in-down delay-100" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px' }}>
             Discover our comprehensive travel solutions designed to make your journey unforgettable
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto">
@@ -194,8 +196,9 @@ const Index = () => {
               <Link
                 to={s.link}
                 key={s.title}
-                className="group relative bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-2"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className={`group relative bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-2 ${
+                  index % 2 === 0 ? 'animate-fade-in-left' : 'animate-fade-in-right'
+                } delay-${(index + 2) * 100}`}
               >
                 {/* Gradient Background */}
                 <div className="absolute inset-0">
@@ -236,7 +239,7 @@ const Index = () => {
 
       {/* Deals */}
       <section className="container mx-auto px-4 py-16 text-center">
-        <div className="bg-primary rounded-2xl p-8 md:p-12">
+        <div className="bg-primary rounded-2xl p-8 md:p-12 animate-scale-in delay-200">
           <Tag className="w-10 h-10 text-accent mx-auto mb-4" />
           <h2 className="font-bold text-2xl md:text-3xl text-primary-foreground mb-3" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 700, fontSize: '28px' }}>
             Best Travel Deals

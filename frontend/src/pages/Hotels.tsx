@@ -21,7 +21,7 @@ const mockHotels = [
     rating: 4.9, 
     img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop&q=90", 
     amenities: ["Pool", "Spa", "WiFi"],
-    description: "Experience ultimate luxury at Dubai's iconic 7-star hotel with stunning Arabian Gulf views. Features opulent suites with gold-plated fixtures, world-class spa facilities, infinity pools, and Michelin-starred dining. Personalized butler service ensures an unforgettable stay in the heart of Dubai's luxury district."
+    description: "Experience ultimate luxury at Dubai's iconic 7-star hotel with stunning Arabian Gulf views and world-class amenities."
   },
   { 
     id: 2, 
@@ -31,7 +31,7 @@ const mockHotels = [
     rating: 4.7, 
     img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=500&fit=crop&q=90", 
     amenities: ["WiFi", "Breakfast", "Gym"],
-    description: "Elegant Parisian hotel located steps from the Eiffel Tower, featuring classic French architecture and refined interiors. Enjoy gourmet French cuisine at our restaurant, relax in beautifully appointed rooms with city views, and experience authentic Parisian hospitality. Perfect location for exploring the City of Light."
+    description: "Elegant Parisian hotel located steps from the Eiffel Tower with classic French architecture and refined interiors."
   },
   { 
     id: 3, 
@@ -41,7 +41,7 @@ const mockHotels = [
     rating: 4.8, 
     img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&h=500&fit=crop&q=90", 
     amenities: ["Pool", "WiFi", "Restaurant"],
-    description: "Sophisticated luxury hotel in London's prestigious Mayfair district, blending British elegance with modern amenities. Features spacious rooms with contemporary design, rooftop pool with panoramic city views, award-winning restaurant, and exclusive spa. Walking distance to Hyde Park, Buckingham Palace, and Oxford Street shopping."
+    description: "Sophisticated luxury hotel in London's prestigious Mayfair district with rooftop pool and panoramic city views."
   },
   { 
     id: 4, 
@@ -51,7 +51,7 @@ const mockHotels = [
     rating: 4.6, 
     img: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&h=500&fit=crop&q=90", 
     amenities: ["WiFi", "Breakfast", "Bar"],
-    description: "Historic Italian boutique hotel where ancient charm meets modern comfort in the Eternal City. Located within walking distance of the Colosseum and Roman Forum, featuring elegant suites with marble bathrooms, rooftop terrace with stunning city views, authentic Italian breakfast, and cozy wine bar. Experience la dolce vita in style."
+    description: "Historic Italian boutique hotel where ancient charm meets modern comfort, near Colosseum and Roman Forum."
   },
 ];
 
@@ -117,8 +117,10 @@ const Hotels = () => {
           </aside>
 
           <div className="lg:col-span-3 xl:col-span-4 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 max-w-4xl mx-auto">
-            {mockHotels.filter((h) => h.price <= priceMax).map((h) => (
-              <div key={h.id} className="bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group">
+            {mockHotels.filter((h) => h.price <= priceMax).map((h, index) => (
+              <div key={h.id} className={`bg-card rounded-xl overflow-hidden card-shadow hover:card-hover-shadow transition-shadow group ${
+                index % 2 === 0 ? 'animate-fade-in-left' : 'animate-fade-in-right'
+              } delay-${(index + 1) * 100}`}>
                 <div className="aspect-[16/10] overflow-hidden">
                   <img src={h.img} alt={h.name} loading="lazy" width={640} height={512} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
@@ -128,7 +130,7 @@ const Hotels = () => {
                     <div className="flex items-center gap-1 text-sm"><Star className="w-4 h-4 text-primary fill-primary" />{h.rating}</div>
                   </div>
                   <p className="text-sm text-muted-foreground flex items-center gap-1 mb-2"><MapPin className="w-3.5 h-3.5" />{h.location}</p>
-                  <p className="text-xs text-muted-foreground mb-3 line-clamp-2 font-medium">{h.description}</p>
+                  <p className="text-muted-foreground mb-3 line-clamp-2" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px' }}>{h.description}</p>
                   <div className="flex flex-wrap gap-1.5 mb-3">
                     {h.amenities.map((a) => (
                       <span key={a} className="text-xs bg-secondary text-secondary-foreground px-2 py-0.5 rounded-md">{a}</span>

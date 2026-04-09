@@ -75,14 +75,14 @@ const Transfers = () => (
     </section>
 
     <div className="container mx-auto px-4 lg:px-6 py-8 lg:py-12">
-      <div className="text-center mb-10">
+      <div className="text-center mb-10 animate-fade-in-down">
         <h2 className="font-display font-bold text-2xl lg:text-3xl text-foreground mb-3">
           Select Your Transfer Service
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
           Comfortable and reliable transfer options for every journey
         </p>
-        <p className="text-sm text-muted-foreground max-w-3xl mx-auto font-medium">
+        <p className="text-muted-foreground max-w-3xl mx-auto" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '16px', fontWeight: 400, lineHeight: '24px' }}>
           Whether you need a private ride for business, a shared shuttle for budget travel, or VIP luxury service for special occasions, we offer professional transfer solutions with experienced drivers, modern vehicles, and 24/7 customer support. Book your transfer now and travel with confidence.
         </p>
       </div>
@@ -91,8 +91,9 @@ const Transfers = () => (
         {transferOptions.map((t, index) => (
           <div 
             key={t.id} 
-            className="group bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-1"
-            style={{ animationDelay: `${index * 0.1}s` }}
+            className={`group bg-card rounded-2xl overflow-hidden card-shadow hover:card-hover-shadow transition-all duration-500 hover:-translate-y-1 ${
+              index % 2 === 0 ? 'animate-fade-in-left' : 'animate-fade-in-right'
+            } delay-${(index + 1) * 100}`}
           >
             <div className="flex flex-col md:flex-row">
               {/* Image Section */}
