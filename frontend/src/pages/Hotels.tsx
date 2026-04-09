@@ -4,17 +4,55 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Star, MapPin } from "lucide-react";
-import dubaiImg from "@/assets/dubai.jpg";
-import parisImg from "@/assets/paris.jpg";
-import londonImg from "@/assets/london.jpg";
-import romeImg from "@/assets/rome.jpg";
-import heroBg from "@/assets/hero-bg.jpg";
+
+// Unsplash CDN URLs for real hotel images
+const heroBg = "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&h=400&fit=crop&q=90";
+const dubaiImg = "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&h=500&fit=crop&q=90";
+const parisImg = "https://images.unsplash.com/photo-1549294413-26f195200c16?w=800&h=500&fit=crop&q=90";
+const londonImg = "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=500&fit=crop&q=90";
+const romeImg = "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=500&fit=crop&q=90";
 
 const mockHotels = [
-  { id: 1, name: "Burj Al Arab Suites", location: "Dubai, UAE", price: 320, rating: 4.9, img: dubaiImg, amenities: ["Pool", "Spa", "WiFi"] },
-  { id: 2, name: "Le Grand Paris Hotel", location: "Paris, France", price: 245, rating: 4.7, img: parisImg, amenities: ["WiFi", "Breakfast", "Gym"] },
-  { id: 3, name: "The London Mayfair", location: "London, UK", price: 280, rating: 4.8, img: londonImg, amenities: ["Pool", "WiFi", "Restaurant"] },
-  { id: 4, name: "Roma Luxury Suite", location: "Rome, Italy", price: 195, rating: 4.6, img: romeImg, amenities: ["WiFi", "Breakfast", "Bar"] },
+  { 
+    id: 1, 
+    name: "Burj Al Arab Suites", 
+    location: "Dubai, UAE", 
+    price: 320, 
+    rating: 4.9, 
+    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop&q=90", 
+    amenities: ["Pool", "Spa", "WiFi"],
+    description: "Experience ultimate luxury at Dubai's iconic 7-star hotel with stunning Arabian Gulf views. Features opulent suites with gold-plated fixtures, world-class spa facilities, infinity pools, and Michelin-starred dining. Personalized butler service ensures an unforgettable stay in the heart of Dubai's luxury district."
+  },
+  { 
+    id: 2, 
+    name: "Le Grand Paris Hotel", 
+    location: "Paris, France", 
+    price: 245, 
+    rating: 4.7, 
+    img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=500&fit=crop&q=90", 
+    amenities: ["WiFi", "Breakfast", "Gym"],
+    description: "Elegant Parisian hotel located steps from the Eiffel Tower, featuring classic French architecture and refined interiors. Enjoy gourmet French cuisine at our restaurant, relax in beautifully appointed rooms with city views, and experience authentic Parisian hospitality. Perfect location for exploring the City of Light."
+  },
+  { 
+    id: 3, 
+    name: "The London Mayfair", 
+    location: "London, UK", 
+    price: 280, 
+    rating: 4.8, 
+    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&h=500&fit=crop&q=90", 
+    amenities: ["Pool", "WiFi", "Restaurant"],
+    description: "Sophisticated luxury hotel in London's prestigious Mayfair district, blending British elegance with modern amenities. Features spacious rooms with contemporary design, rooftop pool with panoramic city views, award-winning restaurant, and exclusive spa. Walking distance to Hyde Park, Buckingham Palace, and Oxford Street shopping."
+  },
+  { 
+    id: 4, 
+    name: "Roma Luxury Suite", 
+    location: "Rome, Italy", 
+    price: 195, 
+    rating: 4.6, 
+    img: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&h=500&fit=crop&q=90", 
+    amenities: ["WiFi", "Breakfast", "Bar"],
+    description: "Historic Italian boutique hotel where ancient charm meets modern comfort in the Eternal City. Located within walking distance of the Colosseum and Roman Forum, featuring elegant suites with marble bathrooms, rooftop terrace with stunning city views, authentic Italian breakfast, and cozy wine bar. Experience la dolce vita in style."
+  },
 ];
 
 const Hotels = () => {
@@ -89,7 +127,8 @@ const Hotels = () => {
                     <h3 className="font-display font-semibold text-foreground">{h.name}</h3>
                     <div className="flex items-center gap-1 text-sm"><Star className="w-4 h-4 text-primary fill-primary" />{h.rating}</div>
                   </div>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1 mb-3"><MapPin className="w-3.5 h-3.5" />{h.location}</p>
+                  <p className="text-sm text-muted-foreground flex items-center gap-1 mb-2"><MapPin className="w-3.5 h-3.5" />{h.location}</p>
+                  <p className="text-xs text-muted-foreground mb-3 line-clamp-2 font-medium">{h.description}</p>
                   <div className="flex flex-wrap gap-1.5 mb-3">
                     {h.amenities.map((a) => (
                       <span key={a} className="text-xs bg-secondary text-secondary-foreground px-2 py-0.5 rounded-md">{a}</span>
