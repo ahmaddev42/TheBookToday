@@ -2,7 +2,9 @@ import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Car, Clock, Users } from "lucide-react";
-import airportTransfersBg from "@/assets/toronto.jpg";
+
+// Unsplash CDN URL for airport transfers banner - airport building/terminal specific
+const airportTransfersBg = "https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=1920&h=400&fit=crop&q=90";
 
 const transferOptions = [
   { 
@@ -11,8 +13,8 @@ const transferOptions = [
     seats: 3, 
     price: 45, 
     time: "30 min", 
-    desc: "Comfortable sedan for up to 3 passengers",
-    img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
+    desc: "Comfortable sedan perfect for business travelers and couples. Professional service with meet-and-greet at arrivals.",
+    img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
   { 
@@ -21,8 +23,8 @@ const transferOptions = [
     seats: 5, 
     price: 65, 
     time: "30 min", 
-    desc: "Spacious SUV for families and groups",
-    img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
+    desc: "Spacious SUV ideal for families with luggage. Extra room for comfort and all your belongings.",
+    img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
   { 
@@ -31,8 +33,8 @@ const transferOptions = [
     seats: 8, 
     price: 85, 
     time: "35 min", 
-    desc: "Large van for groups with luggage",
-    img: "https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800&q=80",
+    desc: "Large van perfect for group travel with ample luggage space. Ideal for corporate teams and large families.",
+    img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
   { 
@@ -41,8 +43,8 @@ const transferOptions = [
     seats: 3, 
     price: 95, 
     time: "30 min", 
-    desc: "Premium experience with luxury vehicle",
-    img: "https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=800&q=80",
+    desc: "Premium luxury experience with high-end vehicles. Executive service with professional chauffeurs.",
+    img: "https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
 ];
@@ -84,8 +86,11 @@ const AirportTransfers = () => (
         <h2 className="font-display font-bold text-2xl lg:text-3xl text-foreground mb-3">
           Choose Your Perfect Ride
         </h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
           Select from our premium fleet of vehicles for a comfortable and reliable airport transfer experience
+        </p>
+        <p className="text-sm text-muted-foreground max-w-3xl mx-auto font-medium">
+          Our airport transfer service offers hassle-free transportation to and from the airport with professional drivers, flight tracking, meet-and-greet service, and flexible booking options. Whether you're traveling for business or leisure, we ensure a smooth and stress-free journey with on-time pickups and comfortable rides.
         </p>
       </div>
       
