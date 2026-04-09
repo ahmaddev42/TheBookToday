@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Car, Fuel, Users } from "lucide-react";
-import carRentalsBg from "@/assets/newyork.jpg";
+
+// Unsplash CDN URL for car rentals banner
+const carRentalsBg = "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1920&h=400&fit=crop&q=90";
 
 const mockCars = [
   { 
@@ -15,7 +17,8 @@ const mockCars = [
     seats: 5, 
     price: 45, 
     transmission: "Automatic",
-    img: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&h=500&fit=crop&q=90",
+    description: "Reliable sedan perfect for city driving. Spacious interior, excellent fuel economy, and advanced safety features."
   },
   { 
     id: 2, 
@@ -25,7 +28,8 @@ const mockCars = [
     seats: 7, 
     price: 95, 
     transmission: "Automatic",
-    img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&h=500&fit=crop&q=90",
+    description: "Luxury SUV with premium features. Spacious 7-seater with leather interior, panoramic sunroof, and all-wheel drive."
   },
   { 
     id: 3, 
@@ -35,7 +39,8 @@ const mockCars = [
     seats: 5, 
     price: 38, 
     transmission: "Automatic",
-    img: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&h=500&fit=crop&q=90",
+    description: "Eco-friendly hybrid sedan combining efficiency with style. Outstanding fuel economy and modern technology features."
   },
   { 
     id: 4, 
@@ -45,7 +50,8 @@ const mockCars = [
     seats: 12, 
     price: 120, 
     transmission: "Manual",
-    img: "https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&h=500&fit=crop&q=90",
+    description: "Spacious passenger van ideal for group travel. Accommodates 12 passengers with ample luggage space and air conditioning."
   },
   { 
     id: 5, 
@@ -55,7 +61,8 @@ const mockCars = [
     seats: 5, 
     price: 65, 
     transmission: "Automatic",
-    img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&h=500&fit=crop&q=90",
+    description: "Cutting-edge electric sedan with zero emissions. Features autopilot capability, premium interior, and instant acceleration."
   },
 ];
 
@@ -158,7 +165,7 @@ const CarRentals = () => {
                   </div>
 
                   {/* Features */}
-                  <div className="flex items-center justify-between mb-5 pt-4 border-t border-border">
+                  <div className="flex items-center justify-between mb-4 pt-4 border-t border-border">
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Users className="w-5 h-5 text-blue-500" />
                       <span className="text-sm font-medium">{c.seats} Seats</span>
@@ -168,6 +175,11 @@ const CarRentals = () => {
                       <span className="text-sm font-medium">{c.fuel}</span>
                     </div>
                   </div>
+
+                  {/* Description */}
+                  <p className="text-xs text-muted-foreground mb-4 line-clamp-3 font-medium">
+                    {c.description}
+                  </p>
 
                   {/* Book Button */}
                   <Button className="w-full group-hover:shadow-lg transition-shadow duration-300">
