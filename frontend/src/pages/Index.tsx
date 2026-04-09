@@ -4,11 +4,13 @@ import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plane, Hotel, Car, ArrowRight, MapPin, Star, Tag } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
-import dubaiImg from "@/assets/dubai.jpg";
-import parisImg from "@/assets/paris.jpg";
-import newyorkImg from "@/assets/newyork.jpg";
-import torontoImg from "@/assets/toronto.jpg";
+
+// Unsplash CDN URLs for real images
+const heroBg = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&h=800&fit=crop&q=80";
+const dubaiImg = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=640&h=480&fit=crop&q=80";
+const parisImg = "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=640&h=480&fit=crop&q=80";
+const newyorkImg = "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=640&h=480&fit=crop&q=80";
+const torontoImg = "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=640&h=480&fit=crop&q=80";
 
 const tabs = [
   { id: "flights", label: "Flights", icon: Plane },
