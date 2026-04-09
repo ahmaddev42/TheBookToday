@@ -52,9 +52,9 @@ const Footer = () => (
 
       <div className="border-t border-white/20 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <a href="#" className="text-white/70 hover:text-white transition-colors"><Facebook className="w-5 h-5" /></a>
-          <a href="#" className="text-white/70 hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
-          <a href="#" className="text-white/70 hover:text-white transition-colors"><Twitter className="w-5 h-5" /></a>
+          <a href="#" className="text-white hover:text-white/80 transition-colors"><Facebook className="w-5 h-5" /></a>
+          <a href="#" className="text-white hover:text-white/80 transition-colors"><Instagram className="w-5 h-5" /></a>
+          <a href="#" className="text-white hover:text-white/80 transition-colors"><Twitter className="w-5 h-5" /></a>
         </div>
         <p className="text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>© 2026 The Book Today – All Rights Reserved</p>
       </div>
