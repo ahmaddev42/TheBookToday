@@ -18,29 +18,31 @@ import {
   Headphones,
   ArrowRight,
 } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
 import { useToast } from "@/hooks/use-toast";
+
+// Unsplash CDN URL for become a host banner - property/real estate related
+const heroBg = "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&h=800&fit=crop&q=90";
 
 const benefits = [
   {
     icon: BookOpen,
     title: "Get More Bookings",
-    desc: "Reach thousands of travelers worldwide",
+    desc: "Reach thousands of travelers worldwide and increase your property visibility with our global platform.",
   },
   {
     icon: Settings,
     title: "Easy Management",
-    desc: "Simple tools to manage your property",
+    desc: "Simple tools to manage your property, update availability, and handle reservations effortlessly.",
   },
   {
     icon: CreditCard,
     title: "Secure Payments",
-    desc: "Get paid quickly and securely",
+    desc: "Get paid quickly and securely with our trusted payment system and transparent transaction process.",
   },
   {
     icon: Headphones,
     title: "24/7 Support",
-    desc: "We're always here to help you",
+    desc: "We're always here to help you with dedicated support team available round the clock for assistance.",
   },
 ];
 
@@ -96,8 +98,9 @@ const BecomeHost = () => {
             Reach thousands of travelers worldwide and grow your business.
           </p>
           <Button
-            variant="hero"
+            variant="secondary"
             size="lg"
+            className="bg-white text-primary hover:bg-white/90 rounded-full"
             onClick={() =>
               document
                 .getElementById("host-form")
@@ -208,7 +211,7 @@ const BecomeHost = () => {
           <p className="text-primary-foreground/70 mb-5">
             Start earning from your property today
           </p>
-          <Button variant="hero" size="lg">
+          <Button variant="secondary" size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full">
             Get Started
           </Button>
         </div>

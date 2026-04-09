@@ -32,7 +32,7 @@ const Header = () => {
           </Link>
 
           <div className="hidden md:flex items-center gap-3 lg:gap-4">
-            <Button variant="ghost" asChild className="text-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
+            <Button variant="outline" asChild className="text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>
               <Link to="/become-host">Become a Host</Link>
             </Button>
             <Button variant="outline" asChild className="text-[#003B95] border-[#003B95] hover:bg-[#003B95] hover:text-white" style={{ fontFamily: 'Booking Sans, Arial, Helvetica, sans-serif', fontSize: '14px', fontWeight: 400 }}>

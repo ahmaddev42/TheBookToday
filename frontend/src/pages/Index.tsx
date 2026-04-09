@@ -244,7 +244,7 @@ const Index = () => {
           <p className="text-primary-foreground/70 max-w-md mx-auto mb-6" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px' }}>
             Get exclusive discounts on flights, hotels, and vacation packages
           </p>
-          <Button variant="hero" size="lg">
+          <Button variant="secondary" size="lg" className="bg-white text-primary hover:bg-white/90">
             View Deals
           </Button>
         </div>
