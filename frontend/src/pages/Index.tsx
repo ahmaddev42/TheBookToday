@@ -20,10 +20,10 @@ const tabs = [
 ];
 
 const destinations = [
-  { name: "Dubai", img: dubaiImg, price: "From $299" },
-  { name: "Paris", img: parisImg, price: "From $349" },
-  { name: "New York", img: newyorkImg, price: "From $199" },
-  { name: "Toronto", img: torontoImg, price: "From $249" },
+  { name: "Dubai", img: dubaiImg, price: "From $299", desc: "Experience luxury and innovation in the desert. Visit Burj Khalifa, shop at world-class malls, and enjoy stunning beaches." },
+  { name: "Paris", img: parisImg, price: "From $349", desc: "The city of romance and art. Explore the Eiffel Tower, Louvre Museum, and charming cafes along the Seine River." },
+  { name: "New York", img: newyorkImg, price: "From $199", desc: "The city that never sleeps. Discover Times Square, Central Park, Statue of Liberty, and Broadway shows." },
+  { name: "Toronto", img: torontoImg, price: "From $249", desc: "Canada's vibrant multicultural hub. Visit CN Tower, explore diverse neighborhoods, and enjoy waterfront attractions." },
 ];
 
 const services = [
@@ -138,6 +138,9 @@ const Index = () => {
             <p className="text-muted-foreground mt-1" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 400, fontSize: '14px' }}>
               Explore trending travel spots
             </p>
+            <p className="text-sm text-muted-foreground mt-2 max-w-2xl font-medium">
+              Discover the world's most sought-after destinations with exclusive travel deals. From iconic landmarks to hidden gems, find your perfect getaway.
+            </p>
           </div>
           <Button variant="ghost" asChild>
             <Link to="/destinations">
@@ -163,10 +166,11 @@ const Index = () => {
                 />
               </div>
               <div className="p-3 lg:p-4">
-                <div className="flex items-center gap-1 font-semibold text-foreground" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 600 }}>
+                <div className="flex items-center gap-1 font-semibold text-foreground mb-1" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 600 }}>
                   <MapPin className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-primary" />
                   {d.name}
                 </div>
+                <p className="text-xs text-muted-foreground mb-2 font-medium line-clamp-2">{d.desc}</p>
                 <p className="text-muted-foreground mt-0.5" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '12px', fontWeight: 400 }}>
                   {d.price}
                 </p>

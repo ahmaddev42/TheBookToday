@@ -2,37 +2,39 @@ import { Link } from "react-router-dom";
 import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { MapPin, BookOpen, ArrowRight } from "lucide-react";
-import dubaiImg from "@/assets/dubai.jpg";
-import parisImg from "@/assets/paris.jpg";
-import romeImg from "@/assets/rome.jpg";
-import londonImg from "@/assets/london.jpg";
-import newyorkImg from "@/assets/newyork.jpg";
-import torontoImg from "@/assets/toronto.jpg";
-import heroBgImg from "@/assets/hero-bg.jpg";
+
+// Unsplash CDN URLs for destinations
+const heroBgImg = "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&h=1080&fit=crop&q=90";
+const dubaiImg = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=640&h=512&fit=crop&q=90";
+const parisImg = "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=640&h=512&fit=crop&q=90";
+const romeImg = "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=640&h=512&fit=crop&q=90";
+const londonImg = "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=640&h=512&fit=crop&q=90";
+const newyorkImg = "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=640&h=360&fit=crop&q=90";
+const torontoImg = "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=640&h=360&fit=crop&q=90";
 
 const destinations = [
   {
     name: "Dubai",
     country: "UAE",
-    desc: "Luxury shopping, ultramodern architecture, and vibrant nightlife",
+    desc: "Experience luxury shopping, ultramodern architecture, and vibrant nightlife. Visit the iconic Burj Khalifa, explore traditional souks, and enjoy world-class dining in this futuristic desert oasis.",
     img: dubaiImg,
   },
   {
     name: "Paris",
     country: "France",
-    desc: "The city of lights, romance, and world-class cuisine",
+    desc: "The city of lights, romance, and world-class cuisine. Discover the Eiffel Tower, Louvre Museum, charming cafes, and stroll along the Seine River in this timeless European capital.",
     img: parisImg,
   },
   {
     name: "Rome",
     country: "Italy",
-    desc: "Ancient ruins, incredible art, and authentic Italian food",
+    desc: "Ancient ruins, incredible art, and authentic Italian food. Explore the Colosseum, Vatican City, Trevi Fountain, and indulge in pasta and gelato in the Eternal City.",
     img: romeImg,
   },
   {
     name: "London",
     country: "UK",
-    desc: "Rich history, iconic landmarks, and diverse culture",
+    desc: "Rich history, iconic landmarks, and diverse culture. Visit Buckingham Palace, Tower Bridge, British Museum, and experience the vibrant theater scene in this cosmopolitan city.",
     img: londonImg,
   },
 ];
@@ -42,19 +44,19 @@ const tips = [
     title: "Best Time to Visit Europe",
     excerpt:
       "Spring and early fall offer the best weather and fewer crowds for European travel. During these seasons, you can enjoy mild temperatures perfect for sightseeing and outdoor activities. Avoid the peak summer months when prices are higher and tourist spots are overcrowded. Plan your trip accordingly to make the most of your European adventure.",
-    img: heroBgImg,
+    img: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=640&h=360&fit=crop&q=90",
   },
   {
     title: "Budget Travel Tips",
     excerpt:
       "How to explore the world without breaking the bank — booking hacks included. Start by using travel comparison sites to find the best deals on flights and accommodations. Consider off-peak travel to save on costs and enjoy a more relaxed experience. Look for free attractions and local markets to immerse yourself in the culture affordably. With smart planning, you can travel extensively on a budget.",
-    img: torontoImg,
+    img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=640&h=360&fit=crop&q=90",
   },
   {
     title: "Top Beach Destinations 2026",
     excerpt:
       "From Maldives to Bali, discover the world's most stunning beach getaways. These destinations offer pristine white sands, crystal-clear waters, and luxurious resorts. Whether you're seeking adventure or relaxation, these spots provide unforgettable experiences. Explore coral reefs, indulge in water sports, or simply unwind under the sun. Plan your beach vacation for an ultimate escape.",
-    img: newyorkImg,
+    img: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=640&h=360&fit=crop&q=90",
   },
 ];
 
@@ -83,6 +85,14 @@ const Destinations = () => (
 
     {/* Destination Cards */}
     <section className="container mx-auto px-4 py-12">
+      <div className="text-center mb-8">
+        <h2 className="font-display font-bold text-2xl lg:text-3xl text-foreground mb-3">
+          Featured Destinations
+        </h2>
+        <p className="text-muted-foreground max-w-3xl mx-auto font-medium">
+          From bustling cities to serene beaches, explore our handpicked destinations offering unique experiences, rich culture, and unforgettable memories. Whether you seek adventure, relaxation, or cultural immersion, find your ideal travel destination here.
+        </p>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {destinations.map((d) => (
           <div
