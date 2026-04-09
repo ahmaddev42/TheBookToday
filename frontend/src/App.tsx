@@ -16,6 +16,11 @@ import BecomeHost from "./pages/BecomeHost";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
+import ContactUs from "./pages/ContactUs";
+import HelpCenter from "./pages/HelpCenter";
+import Careers from "./pages/Careers";
+import AboutUs from "./pages/AboutUs";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +43,11 @@ const App = () => (
           <Route path="/airport-transfers" element={<AirportTransfers />} />
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/become-host" element={<BecomeHost />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/help-center" element={<HelpCenter />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/blog" element={<Blog />} />
           <Route path="/auth" element={<Auth />} />
           <Route
             path="/dashboard"

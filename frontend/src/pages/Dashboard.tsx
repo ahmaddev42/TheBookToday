@@ -62,15 +62,16 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const currentUser = getCurrentUser();
 
+  const handleLogout = () => {
+    clearCurrentUser();
+    navigate("/auth");
+  };
+
   const handleSectionChange = (sectionId: string) => {
     setActiveSection(sectionId);
     setSidebarOpen(false);
-    // Scroll to top smoothly when section changes
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "smooth",
-    });
+    // Scroll to top instantly when section changes
+    window.scrollTo(0, 0);
   };
 
   return (

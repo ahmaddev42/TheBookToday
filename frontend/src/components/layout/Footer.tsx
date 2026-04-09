@@ -22,9 +22,9 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold mb-3 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 600, fontSize: '16px' }}>Company</h4>
           <ul className="space-y-2 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>
-            <li><Link to="/" className="hover:text-white/80 transition-colors">About Us</Link></li>
-            <li><Link to="/" className="hover:text-white/80 transition-colors">Careers</Link></li>
-            <li><Link to="/" className="hover:text-white/80 transition-colors">Blog</Link></li>
+            <li><Link to="/about-us" className="hover:text-white/80 transition-colors">About Us</Link></li>
+            <li><Link to="/careers" className="hover:text-white/80 transition-colors">Careers</Link></li>
+            <li><Link to="/blog" className="hover:text-white/80 transition-colors">Blog</Link></li>
           </ul>
         </div>
 
@@ -43,9 +43,9 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold mb-3 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 600, fontSize: '16px' }}>Support</h4>
           <ul className="space-y-2 text-white" style={{ fontFamily: 'BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: '14px', fontWeight: 400, lineHeight: '20px', color: 'rgb(255, 255, 255)' }}>
-            <li><Link to="/" className="hover:text-white/80 transition-colors">Help Center</Link></li>
-            <li><Link to="/" className="hover:text-white/80 transition-colors">Contact Us</Link></li>
-            <li><Link to="/" className="hover:text-white/80 transition-colors">FAQs</Link></li>
+            <li><Link to="/help-center" className="hover:text-white/80 transition-colors">Help Center</Link></li>
+            <li><Link to="/contact-us" className="hover:text-white/80 transition-colors">Contact Us</Link></li>
+            <li><Link to="/help-center" className="hover:text-white/80 transition-colors">FAQs</Link></li>
           </ul>
         </div>
       </div>
