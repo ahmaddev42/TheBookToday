@@ -2,7 +2,9 @@ import PageLayout from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, Clock, Users, Car } from "lucide-react";
-import transfersBg from "@/assets/paris.jpg";
+
+// Unsplash CDN URL for transfers banner - transfer/transportation service specific
+const transfersBg = "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=1920&h=400&fit=crop&q=90";
 
 const transferOptions = [
   { 
@@ -12,8 +14,8 @@ const transferOptions = [
     seats: 4, 
     price: 55, 
     time: "On demand",
-    desc: "Exclusive private ride with professional driver",
-    img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
+    desc: "Exclusive private ride with professional driver. Enjoy comfort and privacy with door-to-door service.",
+    img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
   { 
@@ -23,8 +25,8 @@ const transferOptions = [
     seats: 12, 
     price: 25, 
     time: "Scheduled",
-    desc: "Affordable shared rides with other travelers",
-    img: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&q=80",
+    desc: "Affordable shared rides with other travelers. Cost-effective option with fixed schedules and multiple stops.",
+    img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
   { 
@@ -34,8 +36,8 @@ const transferOptions = [
     seats: 4, 
     price: 120, 
     time: "On demand",
-    desc: "Premium luxury experience with top-tier service",
-    img: "https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=800&q=80",
+    desc: "Premium luxury experience with top-tier service. High-end vehicles, professional chauffeurs, and VIP treatment.",
+    img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=500&fit=crop&q=90",
     gradient: "from-blue-500 to-blue-600",
   },
 ];
@@ -77,8 +79,11 @@ const Transfers = () => (
         <h2 className="font-display font-bold text-2xl lg:text-3xl text-foreground mb-3">
           Select Your Transfer Service
         </h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
           Comfortable and reliable transfer options for every journey
+        </p>
+        <p className="text-sm text-muted-foreground max-w-3xl mx-auto font-medium">
+          Whether you need a private ride for business, a shared shuttle for budget travel, or VIP luxury service for special occasions, we offer professional transfer solutions with experienced drivers, modern vehicles, and 24/7 customer support. Book your transfer now and travel with confidence.
         </p>
       </div>
 
