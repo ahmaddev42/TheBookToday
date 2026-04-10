@@ -18,6 +18,7 @@ import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
 import ContactUs from "./pages/ContactUs";
 import HelpCenter from "./pages/HelpCenter";
+import FAQ from "./pages/FAQ";
 import Careers from "./pages/Careers";
 import AboutUs from "./pages/AboutUs";
 import Blog from "./pages/Blog";
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/become-host" element={<BecomeHost />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/help-center" element={<HelpCenter />} />
+          <Route path="/faq" element={<FAQ />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/blog" element={<Blog />} />
